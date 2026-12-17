@@ -1,0 +1,802 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/golos-text';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/session.css';
+import type copy from '../i18n/es.json';
+import Icon from './Icon.astro';
+import { BOOK_SAMPLES } from '../data/demoData';
+
+interface Props {
+  t: typeof copy;
+  lang: 'es' | 'en';
+}
+
+const { t, lang } = Astro.props;
+const appUrl = 'https://flashcardia.roiner123.workers.dev/';
+const siteUrl = 'https://flashcardia-web.vercel.app';
+const currentPath = lang === 'es' ? '/es/sesion/' : '/sesion/';
+const bossPath = lang === 'es' ? '/es/' : '/';
+const tabIcons = ['home', 'plus', 'mic', 'deck', 'user'] as const;
+
+const demoCopyPayload = {
+  lang,
+  saveBtn: t.capture.saveBtn,
+  savedBtn: t.capture.savedBtn,
+  deckUnit: t.capture.deckUnit,
+  deckUnitOne: t.capture.deckUnitOne,
+  wrong: t.practice.games.wrong,
+  right: t.practice.games.right,
+  perfect: t.practice.dictation.perfect,
+  resultPrefix: t.practice.dictation.resultPrefix,
+  scheduled: t.practice.srs.scheduled,
+  audioUnavailable: t.footer.audioUnavailable,
+  tapFlip: t.practice.srs.tapFlip,
+  tapBack: t.practice.srs.tapBack,
+  scoreLabel: t.practice.pronunciation.scoreLabel,
+  tipPrefix: t.practice.pronunciation.tipPrefix,
+  ratings: t.practice.srs.ratings
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.sessionTitle}</title>
+    <meta name="description" content={t.meta.description} />
+    <meta name="theme-color" content="#100e17" />
+    <link rel="canonical" href={siteUrl + currentPath} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <script is:inline>
+      try {
+        if (localStorage.getItem('fc-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch {}
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">{t.nav.skip}</a>
+
+    <div class="compare-topbar">
+      <div class="wrap compare-topbar-inner">
+        <span>{lang === 'es' ? 'Vista previa comparativa' : 'Concept comparison'}</span>
+        <nav class="compare-links" aria-label={lang === 'es' ? 'Comparar propuestas' : 'Compare concepts'}>
+          <a href={bossPath}>{t.nav.compareA}</a>
+          <a href={currentPath} aria-current="page">{t.nav.compareB}</a>
+        </nav>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label={t.nav.home}>
+          <img src="/flashcardia.svg" alt="" width="36" height="36" />
+          <span>flashcardia</span>
+        </a>
+
+        <nav class="nav-links" aria-label={t.nav.menu}>
+          <a href="#capturar" data-open-capture="series">{t.nav.capture}</a>
+          <a href="#capturar" data-open-capture="books">{t.nav.books}</a>
+          <a href="#practicar">{t.nav.practice}</a>
+          <a href="#faq">{t.nav.faq}</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switch" role="group" aria-label={t.nav.langLabel}>
+            <a href="/es/sesion/" lang="es" hreflang="es" aria-current={lang === 'es' ? 'page' : undefined}>ES</a>
+            <a href="/sesion/" lang="en" hreflang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+          </div>
+          <button type="button" class="icon-btn" data-theme-toggle aria-label={t.nav.theme} title={t.nav.theme}>
+            <span class="theme-icon-sun"><Icon name="sun" size={18} /></span>
+            <span class="theme-icon-moon"><Icon name="moon" size={18} /></span>
+          </button>
+          <a class="btn btn-mint btn-sm" href={appUrl}>
+            <span>{t.nav.open}</span>
+          </a>
+          <button
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            data-nav-toggle
+            aria-label={t.nav.menu}
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <Icon name="menu" size={19} />
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav" class="mobile-drawer" data-nav-menu aria-label={t.nav.menu}>
+        <a href="#capturar" data-open-capture="series">{t.nav.capture}</a>
+        <a href="#capturar" data-open-capture="books">{t.nav.books}</a>
+        <a href="#practicar">{t.nav.practice}</a>
+        <a href="#faq">{t.nav.faq}</a>
+        <a href={appUrl}>{t.nav.open}</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- HERO: 5-MINUTE SESSION BOARD -->
+      <section class="hero-section" aria-labelledby="hero-h1">
+        <div class="wrap hero-grid">
+          <div>
+            <h1 id="hero-h1" class="hero-title">
+              {t.heroSession.line1}<br />
+              <span class="accent">{t.heroSession.accent}</span>
+            </h1>
+            <p class="hero-desc">{t.heroSession.description}</p>
+            <div class="hero-ctas">
+              <a class="btn btn-mint" href={appUrl}>
+                <span>{t.heroSession.ctaPrimary}</span>
+                <Icon name="arrow-right" size={18} />
+              </a>
+              <a class="btn btn-ghost" href="#capturar">{t.heroSession.ctaSecondary}</a>
+            </div>
+            <p class="hero-note">{t.heroSession.storeNote}</p>
+
+            <div class="mastery-shelf">
+              <div class="mastery-steps">
+                <span>{t.heroSession.masterySteps[0]}</span>
+                <span>→</span>
+                <span>{t.heroSession.masterySteps[1]}</span>
+                <span>→</span>
+                <span>{t.heroSession.masterySteps[2]}</span>
+              </div>
+              <div class="mastery-pills" lang="en">
+                <span class="mastery-pill"><span class="dot-sun" aria-hidden="true"></span>turn down</span>
+                <span class="mastery-pill is-learning"><span class="dot-violet" aria-hidden="true"></span>hang on</span>
+                <span class="mastery-pill is-mastered"><span class="dot-mint" aria-hidden="true"></span>run into</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="session-board">
+            <div class="board-head">
+              <span class="board-title">{t.heroSession.boardTitle}</span>
+              <span class="streak-chip">
+                <span class="dot-sun" aria-hidden="true"></span>
+                <span>{t.heroSession.streak}</span>
+              </span>
+            </div>
+
+            <div class="board-tabs" role="tablist" aria-label={t.heroSession.boardTitle}>
+              <button type="button" role="tab" class="board-tab is-active" data-hero-tab="watch" aria-selected="true">
+                {t.heroSession.tabWatch}
+              </button>
+              <button type="button" role="tab" class="board-tab" data-hero-tab="dictation" aria-selected="false">
+                {t.heroSession.tabDictation}
+              </button>
+              <button type="button" role="tab" class="board-tab" data-hero-tab="voice" aria-selected="false">
+                {t.heroSession.tabVoice}
+              </button>
+            </div>
+
+            <!-- Board panel 1: Watch -->
+            <div class="board-body" data-hero-panel="watch">
+              <div class="board-left">
+                <div>
+                  <p class="transcript-line is-dim" lang="en">Could you recommend a good place to eat?</p>
+                  <p class="transcript-line" lang="en" style="margin-top: 10px">
+                    So I told him to <span class="phrase-hit is-active">turn down</span> the music, and he gave up.
+                  </p>
+                </div>
+                <div class="blur-strip" data-blur-toggle role="button" tabindex="0">
+                  <div class="deck-note" style="margin-bottom: 4px">
+                    {lang === 'es' ? 'ES · Borroso (tocar para ver)' : 'ES · Blurred (tap to reveal)'}
+                  </div>
+                  <span>Así que le dije que bajara la música, y se rindió.</span>
+                </div>
+              </div>
+
+              <div class="board-right">
+                <div class="brand-card">
+                  <div>
+                    <p class="brand-card-word" lang="en">turn down</p>
+                    <p class="brand-card-ipa">/tɜːrn daʊn/</p>
+                  </div>
+                  <p class="brand-card-meaning">
+                    {lang === 'es' ? 'bajar el volumen · rechazar' : 'lower volume · refuse'}
+                  </p>
+                  <div class="word-sheet-actions">
+                    <button
+                      type="button"
+                      class="audio-circle"
+                      data-speak="So I told him to turn down the music, and he gave up."
+                      aria-label={t.capture.listen}
+                    >
+                      <Icon name="play" size={18} />
+                    </button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-save-card="turn-down">
+                      <span data-save-label>{t.capture.saveBtn}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Board panel 2: Dictation preview -->
+            <div class="board-single" data-hero-panel="dictation" hidden>
+              <span class="deck-note">{t.practice.dictation.diffHint}</span>
+              <div class="diff-line" lang="en">
+                <span class="diff-word is-hit">So</span>
+                <span class="diff-word is-hit">I</span>
+                <span class="diff-word is-hit">told</span>
+                <span class="diff-word is-hit">him</span>
+                <span class="diff-word is-hit">to</span>
+                <span class="diff-word is-hit">turn</span>
+                <span class="diff-word is-miss"><del>on</del><ins>down</ins></span>
+                <span class="diff-word is-hit">the</span>
+                <span class="diff-word is-hit">music.</span>
+              </div>
+              <div class="word-sheet-actions">
+                <button
+                  type="button"
+                  class="btn btn-violet btn-sm"
+                  data-speak="So I told him to turn down the music."
+                >
+                  <Icon name="audio" size={16} />{t.practice.dictation.playLine}
+                </button>
+                <a class="btn btn-ghost btn-sm" href="#practicar">{t.capture.goPractice}</a>
+              </div>
+            </div>
+
+            <!-- Board panel 3: Pronunciation preview -->
+            <div class="board-single" data-hero-panel="voice" hidden>
+              <div class="pron-score-row">
+                <span class="pron-badge">{t.practice.pronunciation.scoreLabel}: <strong>92%</strong></span>
+                <span class="pron-tokens" lang="en">
+                  <span class="pron-token is-hit">Hang on,</span>
+                  <span class="pron-token is-hit">I</span>
+                  <span class="pron-token is-hit">forgot</span>
+                  <span class="pron-token is-hit">my</span>
+                  <span class="pron-token is-miss">keys!</span>
+                </span>
+              </div>
+              <p class="deck-note" style="margin: 0">
+                {lang === 'es'
+                  ? 'Consejo: alarga un poco la vocal /iː/ en «keys» para separarla de «kiss».'
+                  : 'Tip: lengthen the /iː/ vowel in “keys” so it stays distinct from “kiss”.'}
+              </p>
+              <div class="word-sheet-actions">
+                <button
+                  type="button"
+                  class="btn btn-mint btn-sm"
+                  data-speak="Hang on, I forgot my keys!"
+                >
+                  <Icon name="audio" size={16} />{t.practice.pronunciation.listenNormal}
+                </button>
+                <a class="btn btn-ghost btn-sm" href="#practicar">{t.capture.goPractice}</a>
+              </div>
+            </div>
+
+            <div class="board-appbar" aria-hidden="true">
+              {t.heroSession.tabsApp.map((name, i) => (
+                <span class={i === 0 ? 'is-on' : ''}>
+                  <Icon name={tabIcons[i]} size={16} />
+                  {name}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAPTURE STUDIO -->
+      <section id="capturar" class="band band-surface" aria-labelledby="capture-h2">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="capture-h2" class="section-title">{t.capture.titleCalm}</h2>
+            <p class="section-sub">{t.capture.subtitle}</p>
+          </div>
+
+          <div class="deck-bar">
+            <div class="deck-bar-left">
+              <span class="deck-badge">
+                <Icon name="deck" size={15} />
+                <span>{t.capture.deckPill}: <span data-deck-count>1 {t.capture.deckUnitOne}</span></span>
+              </span>
+              <div class="deck-chips" data-deck-chips></div>
+            </div>
+            <span class="deck-note">{t.capture.localNote}</span>
+          </div>
+
+          <div class="tab-row" role="tablist" aria-label={t.nav.capture}>
+            <button type="button" role="tab" class="tab-btn is-active" data-capture-tab="series" aria-selected="true">
+              <Icon name="tv" size={17} />{t.capture.sources.series.label}
+            </button>
+            <button type="button" role="tab" class="tab-btn" data-capture-tab="youtube" aria-selected="false">
+              <Icon name="youtube" size={17} />{t.capture.sources.youtube.label}
+            </button>
+            <button type="button" role="tab" class="tab-btn" data-capture-tab="books" aria-selected="false">
+              <Icon name="book" size={17} />{t.capture.sources.books.label}
+            </button>
+            <button type="button" role="tab" class="tab-btn" data-capture-tab="photo" aria-selected="false">
+              <Icon name="camera" size={17} />{t.capture.sources.photo.label}
+            </button>
+            <button type="button" role="tab" class="tab-btn" data-capture-tab="extension" aria-selected="false">
+              <Icon name="extension" size={17} />{t.capture.sources.extension.label}
+            </button>
+            <button type="button" role="tab" class="tab-btn" data-capture-tab="word" aria-selected="false">
+              <Icon name="spark" size={17} />{t.capture.sources.word.label}
+            </button>
+          </div>
+
+          <div class="workspace">
+            <div class="workspace-grid" data-capture-panel="series">
+              <div class="workspace-copy">
+                <div>
+                  <h3>{t.capture.sources.series.heading}</h3>
+                  <p>{t.capture.sources.series.body}</p>
+                  <ul class="check-list">
+                    {t.capture.sources.series.extras.map((item) => (
+                      <li><Icon name="check" size={17} /><span>{item}</span></li>
+                    ))}
+                  </ul>
+                </div>
+                <a class="btn btn-ghost btn-sm" href="#practicar">{t.capture.goPractice} →</a>
+              </div>
+              <div class="workspace-live">
+                <div class="live-topbar">
+                  <span class="stage-status tabular">
+                    <span class="dot-mint" aria-hidden="true"></span>
+                    <span>{t.capture.sources.series.liveStatus}</span>
+                  </span>
+                  <button type="button" class="btn btn-violet btn-sm" data-what-said-btn>
+                    <Icon name="mic" size={15} />{t.capture.sources.series.whatSaidBtn}
+                  </button>
+                </div>
+                <div class="transcript-box" data-series-lines>
+                  <p class="transcript-line is-dim" lang="en">Could you recommend a good place to eat?</p>
+                  <p class="transcript-line" lang="en">
+                    So I told him to{' '}
+                    <button type="button" class="phrase-hit is-active" data-series-word="turn-down">turn down</button>{' '}
+                    the music, and he gave up.
+                  </p>
+                  <p class="transcript-line" lang="en">
+                    <button type="button" class="phrase-hit" data-series-word="hang-on">Hang on</button>, I forgot my keys on the table!
+                  </p>
+                </div>
+                <div class="word-sheet-row">
+                  <div>
+                    <div class="word-sheet-word" lang="en" data-series-sheet-word>turn down</div>
+                    <div class="word-sheet-meta">
+                      <span class="tabular" data-series-sheet-ipa>/tɜːrn daʊn/</span> ·{' '}
+                      <span data-series-sheet-meaning>{lang === 'es' ? 'bajar el volumen · rechazar' : 'lower volume · refuse'}</span>
+                    </div>
+                  </div>
+                  <div class="word-sheet-actions">
+                    <button type="button" class="icon-btn" data-series-sheet-speak data-speak="So I told him to turn down the music, and he gave up." aria-label={t.capture.listen}>
+                      <Icon name="audio" size={17} />
+                    </button>
+                    <button type="button" class="btn btn-mint btn-sm" data-series-sheet-save data-save-card="turn-down">
+                      <span data-save-label>{t.capture.saveBtn}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="workspace-grid" data-capture-panel="youtube" hidden>
+              <div class="workspace-copy">
+                <div>
+                  <h3>{t.capture.sources.youtube.heading}</h3>
+                  <p>{t.capture.sources.youtube.body}</p>
+                </div>
+                <span class="video-stamp"><Icon name="youtube" size={17} />{t.capture.sources.youtube.videoLink}</span>
+              </div>
+              <div class="workspace-live">
+                <div class="sub-track">
+                  <div class="sub-track-head">
+                    <span>{t.capture.sources.youtube.enLabel}</span>
+                    <div class="seg-group">
+                      <button type="button" class="seg-btn is-active" data-sub-en="visible" aria-pressed="true">{t.capture.sources.youtube.modes[0]}</button>
+                      <button type="button" class="seg-btn" data-sub-en="blur" aria-pressed="false">{t.capture.sources.youtube.modes[1]}</button>
+                      <button type="button" class="seg-btn" data-sub-en="hide" aria-pressed="false">{t.capture.sources.youtube.modes[2]}</button>
+                    </div>
+                  </div>
+                  <p class="sub-line" lang="en" data-yt-en data-sub-state="visible">
+                    <button type="button" class="phrase-hit is-active" data-speak="Check out this view from the top of the hill!">Check out</button>{' '}
+                    this view from the top of the hill!
+                  </p>
+                </div>
+                <div class="sub-track">
+                  <div class="sub-track-head">
+                    <span>{t.capture.sources.youtube.esLabel}</span>
+                    <div class="seg-group">
+                      <button type="button" class="seg-btn" data-sub-es="visible" aria-pressed="false">{t.capture.sources.youtube.modes[0]}</button>
+                      <button type="button" class="seg-btn is-active" data-sub-es="blur" aria-pressed="true">{t.capture.sources.youtube.modes[1]}</button>
+                      <button type="button" class="seg-btn" data-sub-es="hide" aria-pressed="false">{t.capture.sources.youtube.modes[2]}</button>
+                    </div>
+                  </div>
+                  <p class="sub-line" data-yt-es data-sub-state="blur">¡Mira esta vista desde lo alto de la colina!</p>
+                </div>
+                <div class="word-sheet-row">
+                  <span class="deck-note">{t.capture.sources.youtube.blurHint}</span>
+                  <div class="word-sheet-actions">
+                    <button type="button" class="icon-btn" data-speak="Check out this view from the top of the hill!" aria-label={t.capture.listen}>
+                      <Icon name="audio" size={17} />
+                    </button>
+                    <button type="button" class="btn btn-mint btn-sm" data-save-card="check-out">
+                      <span data-save-label>{t.capture.saveBtn}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="workspace-grid" data-capture-panel="books" hidden>
+              <div class="workspace-copy">
+                <div>
+                  <h3>{t.capture.sources.books.heading}</h3>
+                  <p>{t.capture.sources.books.body}</p>
+                </div>
+                <p class="deck-note">{t.capture.sources.books.uploadNote}</p>
+              </div>
+              <div class="workspace-live">
+                <div class="books-shelf">
+                  {BOOK_SAMPLES.map((book, idx) => (
+                    <button type="button" class={`book-pick ${idx === 0 ? 'is-active' : ''}`} data-book-id={book.id} aria-pressed={idx === 0 ? 'true' : 'false'}>
+                      <div class="book-cover-frame">
+                        <img src={book.cover} alt={book.title} width="180" height="252" />
+                      </div>
+                      <div class="book-meta-row">
+                        <span class="book-level-tag">{book.level}</span>
+                        <span class="book-pick-title">{book.title}</span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+                <div class="reader-excerpt">
+                  <div class="live-topbar">
+                    <div>
+                      <strong data-book-title>{BOOK_SAMPLES[0].title}</strong>
+                      <div class="deck-note" data-book-meta>{lang === 'es' ? 'Flashcardia Stories · Nivel A2 · 4 capítulos' : 'Flashcardia Stories · Level A2 · 4 chapters'}</div>
+                    </div>
+                    <div class="word-sheet-actions">
+                      <button type="button" class="btn btn-ghost btn-sm" data-book-audio-normal data-speak=""><Icon name="audio" size={15} />{t.capture.listen}</button>
+                      <button type="button" class="btn btn-ghost btn-sm" data-book-audio-slow data-rate="0.75" data-speak="">{t.capture.slow}</button>
+                    </div>
+                  </div>
+                  <p class="reader-text" lang="en">
+                    <span data-book-before>{BOOK_SAMPLES[0].excerptBefore}</span>
+                    <button type="button" class="phrase-hit is-active" data-book-word-btn>{BOOK_SAMPLES[0].excerptWord}</button>
+                    <span data-book-after>{BOOK_SAMPLES[0].excerptAfter}</span>
+                  </p>
+                </div>
+                <div class="word-sheet-row">
+                  <div>
+                    <div class="word-sheet-word" lang="en" data-book-dict-word>{BOOK_SAMPLES[0].excerptWord}</div>
+                    <div class="word-sheet-meta">
+                      <span class="tabular" data-book-dict-ipa>{BOOK_SAMPLES[0].wordIpa}</span> ·{' '}
+                      <span data-book-dict-meaning>{lang === 'es' ? BOOK_SAMPLES[0].wordMeaningEs : BOOK_SAMPLES[0].wordMeaningEn}</span>
+                    </div>
+                  </div>
+                  <div class="word-sheet-actions">
+                    <button type="button" class="icon-btn" data-book-dict-speak data-speak="Hang on" aria-label={t.capture.listen}><Icon name="audio" size={17} /></button>
+                    <button type="button" class="btn btn-mint btn-sm" data-book-dict-save data-save-card="hang-on"><span data-save-label>{t.capture.saveBtn}</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="workspace-grid" data-capture-panel="photo" hidden>
+              <div class="workspace-copy">
+                <div>
+                  <h3>{t.capture.sources.photo.heading}</h3>
+                  <p>{t.capture.sources.photo.body}</p>
+                </div>
+              </div>
+              <div class="workspace-live">
+                <div class="photo-sheet">
+                  <span class="stage-status tabular"><Icon name="camera" size={15} />{t.capture.sources.photo.sceneLabel}</span>
+                  <p class="photo-menu-text" lang="en">“One iced coffee <mark>to go</mark>, please — tap to pay is fine.”</p>
+                </div>
+                <div class="word-sheet-row">
+                  <div>
+                    <div class="word-sheet-word" lang="en">to go</div>
+                    <div class="word-sheet-meta"><span class="tabular">/tə ɡoʊ/</span> · {lang === 'es' ? 'para llevar' : 'take away'}</div>
+                  </div>
+                  <div class="word-sheet-actions">
+                    <button type="button" class="icon-btn" data-speak="One iced coffee to go, please." aria-label={t.capture.listen}><Icon name="audio" size={17} /></button>
+                    <button type="button" class="btn btn-mint btn-sm" data-save-card="to-go"><span data-save-label>{t.capture.saveBtn}</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="workspace-grid" data-capture-panel="extension" hidden>
+              <div class="workspace-copy">
+                <div>
+                  <h3>{t.capture.sources.extension.heading}</h3>
+                  <p>{t.capture.sources.extension.body}</p>
+                </div>
+                <span class="deck-note">{t.capture.sources.extension.overlayNote}</span>
+              </div>
+              <div class="workspace-live">
+                <div class="site-pills">
+                  <button type="button" class="site-pill is-active" data-ext-site="netflix" aria-pressed="true">Netflix</button>
+                  <button type="button" class="site-pill" data-ext-site="youtube" aria-pressed="false">YouTube</button>
+                  <button type="button" class="site-pill" data-ext-site="disney" aria-pressed="false">Disney+</button>
+                  <button type="button" class="site-pill" data-ext-site="hbo" aria-pressed="false">HBO Max</button>
+                  <button type="button" class="site-pill" data-ext-site="web" aria-pressed="false">{lang === 'es' ? 'Cualquier web' : 'Any webpage'}</button>
+                </div>
+                <div class="ext-viewport">
+                  <span class="video-stamp" data-ext-badge>Netflix · S02E04 · 19:08</span>
+                  <p class="transcript-line" lang="en" data-ext-en>We had to put off the trip until the storm cleared.</p>
+                  <p class="deck-note" data-ext-es>Tuvimos que aplazar el viaje hasta que pasó la tormenta.</p>
+                </div>
+                <div class="word-sheet-row">
+                  <div>
+                    <div class="word-sheet-word" lang="en" data-ext-word>put off</div>
+                    <div class="word-sheet-meta">
+                      <span class="tabular" data-ext-ipa>/pʊt ɒf/</span> ·{' '}
+                      <span data-ext-meaning>{lang === 'es' ? 'aplazar · posponer' : 'postpone'}</span>
+                    </div>
+                  </div>
+                  <div class="word-sheet-actions">
+                    <button type="button" class="icon-btn" data-ext-speak data-speak="We had to put off the trip until the storm cleared." aria-label={t.capture.listen}><Icon name="audio" size={17} /></button>
+                    <button type="button" class="btn btn-mint btn-sm" data-ext-save data-save-card="put-off"><span data-save-label>{t.capture.saveBtn}</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="workspace-grid" data-capture-panel="word" hidden>
+              <div class="workspace-copy">
+                <div>
+                  <h3>{t.capture.sources.word.heading}</h3>
+                  <p>{t.capture.sources.word.body}</p>
+                </div>
+              </div>
+              <div class="workspace-live">
+                <div class="site-pills">
+                  <button type="button" class="site-pill is-active" data-ai-word="overwhelmed" aria-pressed="true" lang="en">overwhelmed</button>
+                  <button type="button" class="site-pill" data-ai-word="piece-of-cake" aria-pressed="false" lang="en">piece of cake</button>
+                  <button type="button" class="site-pill" data-ai-word="bring-up" aria-pressed="false" lang="en">bring up</button>
+                </div>
+                <div class="ext-viewport">
+                  <div class="word-sheet-row">
+                    <div>
+                      <div class="word-sheet-word" lang="en" data-ai-out-word>overwhelmed</div>
+                      <div class="word-sheet-meta">
+                        <span class="tabular" data-ai-out-ipa>/ˌoʊvərˈwelmd/</span> ·{' '}
+                        <span data-ai-out-meaning>{lang === 'es' ? 'abrumado' : 'overwhelmed'}</span>
+                      </div>
+                    </div>
+                    <button type="button" class="icon-btn" data-ai-out-speak data-speak="overwhelmed" aria-label={t.capture.listen}><Icon name="audio" size={17} /></button>
+                  </div>
+                  <p class="transcript-line" lang="en" data-ai-out-ex1>I felt completely overwhelmed on my first day in London.</p>
+                  <p class="deck-note" lang="en" data-ai-out-ex2>Take a breath when work gets overwhelming.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRACTICE LAB -->
+      <section id="practicar" class="band" aria-labelledby="practice-h2">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="practice-h2" class="section-title">{t.practice.titleCalm}</h2>
+            <p class="section-sub">{t.practice.subtitle}</p>
+          </div>
+
+          <div class="tab-row" role="tablist" aria-label={t.nav.practice}>
+            <button type="button" role="tab" class="tab-btn is-active" data-practice-tab="pronunciation" aria-selected="true"><Icon name="mic" size={17} />{t.practice.tabs.pronunciation}</button>
+            <button type="button" role="tab" class="tab-btn" data-practice-tab="dictation" aria-selected="false"><Icon name="edit" size={17} />{t.practice.tabs.dictation}</button>
+            <button type="button" role="tab" class="tab-btn" data-practice-tab="games" aria-selected="false"><Icon name="gamepad" size={17} />{t.practice.tabs.games}</button>
+            <button type="button" role="tab" class="tab-btn" data-practice-tab="srs" aria-selected="false"><Icon name="deck" size={17} />{t.practice.tabs.srs}</button>
+            <button type="button" role="tab" class="tab-btn" data-practice-tab="challenge" aria-selected="false"><Icon name="trophy" size={17} />{t.practice.tabs.challenge}</button>
+          </div>
+
+          <div class="workspace">
+            <div class="practice-active-strip">
+              <div class="practice-active-left">
+                <span>{t.practice.activeWordLabel}</span>
+                <span class="practice-active-word" lang="en" data-active-word>turn down</span>
+                <span class="practice-active-source" data-active-source></span>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" data-next-practice-card>{t.practice.switchWord} →</button>
+            </div>
+
+            <div class="workspace-grid" data-practice-panel="pronunciation">
+              <div class="workspace-copy">
+                <div><h3>{t.practice.pronunciation.heading}</h3><p>{t.practice.pronunciation.body}</p></div>
+              </div>
+              <div class="workspace-live">
+                <div>
+                  <p class="pron-sentence" lang="en" data-pron-sentence></p>
+                  <p class="pron-ipa" data-pron-ipa></p>
+                </div>
+                <div class="wave-bars" aria-hidden="true">
+                  <span style="height: 12px"></span><span style="height: 22px"></span><span style="height: 28px"></span>
+                  <span style="height: 18px"></span><span style="height: 32px"></span><span style="height: 24px"></span>
+                  <span style="height: 14px"></span><span style="height: 26px"></span><span style="height: 34px"></span>
+                  <span style="height: 20px"></span><span style="height: 30px"></span><span style="height: 16px"></span>
+                  <span style="height: 24px"></span><span style="height: 32px"></span><span style="height: 18px"></span>
+                  <span style="height: 22px"></span><span style="height: 14px"></span><span style="height: 26px"></span>
+                </div>
+                <div class="pron-controls">
+                  <button type="button" class="btn btn-ghost btn-sm" data-pron-speak-normal data-speak=""><Icon name="audio" size={15} />{t.practice.pronunciation.listenNormal}</button>
+                  <button type="button" class="btn btn-ghost btn-sm" data-pron-speak-slow data-rate="0.75" data-speak="">{t.practice.pronunciation.listenSlow}</button>
+                  <button type="button" class="btn btn-mint btn-sm" data-pron-try><Icon name="mic" size={15} />{t.practice.pronunciation.simulateBtn}</button>
+                </div>
+                <div class="pron-feedback" data-pron-result hidden></div>
+              </div>
+            </div>
+
+            <div class="workspace-grid" data-practice-panel="dictation" hidden>
+              <div class="workspace-copy">
+                <div><h3>{t.practice.dictation.heading}</h3><p>{t.practice.dictation.body}</p></div>
+                <span class="deck-note">{t.practice.dictation.diffHint}</span>
+              </div>
+              <div class="workspace-live">
+                <div class="pron-controls">
+                  <button type="button" class="btn btn-violet btn-sm" data-dict-speak data-speak=""><Icon name="audio" size={15} />{t.practice.dictation.playLine}</button>
+                  <button type="button" class="btn btn-ghost btn-sm" data-dict-sample>{t.practice.dictation.demoFillBtn}</button>
+                </div>
+                <div class="dict-row">
+                  <input type="text" class="text-field" lang="en" data-dict-input placeholder={t.practice.dictation.placeholder} aria-label={t.practice.dictation.placeholder} />
+                  <button type="button" class="btn btn-mint btn-sm" data-dict-check>{t.practice.dictation.checkBtn}</button>
+                </div>
+                <div class="diff-box" data-dict-result hidden></div>
+              </div>
+            </div>
+
+            <div class="workspace-grid" data-practice-panel="games" hidden>
+              <div class="workspace-copy">
+                <div>
+                  <h3>{t.practice.games.heading}</h3>
+                  <p>{t.practice.games.body}</p>
+                  <ul class="check-list">{t.practice.games.allGames.map((g) => (<li><Icon name="gamepad" size={17} /><span>{g}</span></li>))}</ul>
+                </div>
+              </div>
+              <div class="workspace-live">
+                <span class="deck-note">{t.practice.games.prompt}</span>
+                <p class="game-sentence" lang="en" data-game-sentence></p>
+                <div class="game-choices" data-game-options></div>
+                <p class="game-status" role="status" data-game-status></p>
+                <div><button type="button" class="btn btn-mint btn-sm" data-game-next hidden>{t.practice.games.nextBtn} →</button></div>
+              </div>
+            </div>
+
+            <div class="workspace-grid" data-practice-panel="srs" hidden>
+              <div class="workspace-copy">
+                <div><h3>{t.practice.srs.heading}</h3><p>{t.practice.srs.body}</p></div>
+                <span class="deck-note tabular" role="status" data-srs-schedule></span>
+              </div>
+              <div class="workspace-live">
+                <div class="srs-card" data-srs-card role="button" tabindex="0" aria-pressed="false">
+                  <div class="word-sheet-row">
+                    <div>
+                      <p class="brand-card-word" lang="en" data-srs-word>turn down</p>
+                      <p class="brand-card-ipa" data-srs-ipa>/tɜːrn daʊn/</p>
+                    </div>
+                    <span class="deck-note" data-srs-flip-hint>{t.practice.srs.tapFlip}</span>
+                  </div>
+                  <div class="srs-back">
+                    <p class="brand-card-meaning" data-srs-meaning></p>
+                    <p lang="en" data-srs-sentence style="margin: 8px 0 12px"></p>
+                    <div class="word-sheet-row">
+                      <span class="video-stamp" data-srs-source></span>
+                      <button type="button" class="icon-btn" data-srs-speak data-speak="" aria-label={t.capture.listen}><Icon name="audio" size={17} /></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="srs-ratings">
+                  {t.practice.srs.ratings.map((r, i) => (
+                    <button type="button" class="srs-rate-btn" data-srs-rate={String(i)}>{r.label}</button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div class="workspace-grid" data-practice-panel="challenge" hidden>
+              <div class="workspace-copy">
+                <div><h3>{t.practice.challenge.heading}</h3><p>{t.practice.challenge.body}</p></div>
+                <button type="button" class="btn btn-ghost btn-sm" data-chal-sample>{t.practice.challenge.sampleBtn}</button>
+              </div>
+              <div class="workspace-live">
+                <div class="live-topbar">
+                  <span>{t.practice.challenge.prompt} <strong lang="en" data-chal-word>turn down</strong></span>
+                  <button type="button" class="btn btn-mint btn-sm" data-chal-eval><Icon name="spark" size={15} />{t.practice.challenge.evaluateBtn}</button>
+                </div>
+                <textarea class="text-area" lang="en" data-chal-input aria-label={t.practice.challenge.prompt}></textarea>
+                <div class="diff-box" data-chal-result hidden>
+                  <span class="pron-badge">{t.practice.challenge.scoreTitle}: <strong data-chal-score>8 / 10</strong></span>
+                  <p class="pron-tip" data-chal-feedback></p>
+                  <p class="pron-tip"><strong>{t.practice.challenge.betterTitle}:</strong> <span lang="en" data-chal-better></span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5-TAB LOOP + COMMUNITY + PRIVACY -->
+      <section id="ritmo" class="band band-surface" aria-labelledby="eco-h2">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="eco-h2" class="section-title">{t.ecosystem.titleCalm}</h2>
+            <p class="section-sub">{t.ecosystem.subtitle}</p>
+          </div>
+          <div class="tabs-showcase">
+            {t.ecosystem.tabs.map((item, idx) => (
+              <div class="tab-col">
+                <div class="tab-col-head"><Icon name={tabIcons[idx]} size={19} /><span>{item.name}</span></div>
+                <p>{item.desc}</p>
+              </div>
+            ))}
+          </div>
+          <div class="trust-split">
+            <div class="trust-block">
+              <Icon name="users" size={24} />
+              <h3>{t.ecosystem.communityTitle}</h3>
+              <p>{t.ecosystem.communityBody}</p>
+            </div>
+            <div class="trust-block">
+              <Icon name="shield" size={24} />
+              <h3>{t.ecosystem.privacyTitle}</h3>
+              <p>{t.ecosystem.privacyBody}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="band" aria-labelledby="faq-h2">
+        <div class="wrap">
+          <div class="section-head"><h2 id="faq-h2" class="section-title">{t.faq.titleCalm}</h2></div>
+          <div class="faq-list">
+            {t.faq.items.map(([q, a]) => (
+              <details class="faq-item">
+                <summary><span>{q}</span><Icon name="plus" size={19} /></summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- CLOSING -->
+      <section class="closing-band" aria-labelledby="closing-h2">
+        <div class="wrap closing-inner">
+          <h2 id="closing-h2" class="section-title">{t.closing.titleCalm}</h2>
+          <p class="section-sub">{t.closing.subtitle}</p>
+          <div class="hero-ctas">
+            <a class="btn btn-mint" href={appUrl}>{t.closing.cta} →</a>
+            <a class="btn btn-ghost" href={bossPath}>{t.closing.secondary}</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <a class="brand" href="#top"><img src="/flashcardia.svg" alt="" width="32" height="32" /><span>flashcardia</span></a>
+        <div class="footer-links">
+          <a href={`/privacy.html?lang=${lang}`}>{t.footer.privacy}</a>
+          <a href={`/terms.html?lang=${lang}`}>{t.footer.terms}</a>
+          <a href={`/delete-account.html?lang=${lang}`}>{t.footer.delete}</a>
+          <a href="mailto:team.flashcardia@gmail.com">{t.footer.support}</a>
+          <a class="icon-btn" href="#top" aria-label={t.footer.top}><Icon name="arrow-up" size={17} /></a>
+        </div>
+      </div>
+    </footer>
+
+    <p class="audio-toast" role="status" data-audio-status hidden></p>
+
+    <script id="fc-demo-copy" type="application/json" set:html={JSON.stringify(demoCopyPayload)}></script>
+    <script>
+      import { initFlashcardiaDemo } from '../scripts/flashcardiaDemo';
+      const el = document.getElementById('fc-demo-copy');
+      if (el?.textContent) {
+        initFlashcardiaDemo(JSON.parse(el.textContent));
+      }
+    </script>
+  </body>
+</html>

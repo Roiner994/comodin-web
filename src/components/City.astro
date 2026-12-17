@@ -1,0 +1,54 @@
+---
+/* A fixed skyline keeps the same windows lit across reloads and language switches. */
+const skyline = [
+  [-64,365,38],[-27,318,30],[-4,270,46],[40,220,74],[105,315,65],[166,240,42],
+  [205,203,48],[250,268,44],[292,240,44],[335,184,61],[391,153,45],[433,196,76],
+  [498,266,58],[552,195,72],[623,245,43],[659,224,44],[698,164,58],[749,252,48],
+  [793,308,45],[837,269,55],[886,338,54]
+];
+const stars = [
+  [-43,109,5],[10,172,10],[65,65,4],[68,29,2],[258,29,5],[389,5,3],[444,61,13],
+  [519,18,5],[690,16,4],[731,87,12],[762,123,4],[689,182,4],[78,131,3],
+  [284,169,3],[-92,213,2],[113,90,6],[309,43,3],[413,121,3],[460,9,2],
+  [610,-25,6],[559,93,4],[743,38,2],[175,-15,9],[482,101,4],[401,87,2]
+];
+---
+<svg class="city" viewBox="0 0 720 540" fill="none" aria-hidden="true">
+  <defs>
+    <path id="star" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10"/>
+    <g id="cloud"><path d="M0 27c6-8 13-12 27-10C34 6 49 3 58 9 81-11 110 3 115 15c9-2 22 1 27 12z"/><rect x="43" y="33" width="61" height="3" rx="1.5"/><rect x="18" y="33" width="19" height="3" rx="1.5"/></g>
+  </defs>
+  <g fill="var(--sky)">
+    <path d="M-58 388q27-139 132-206Q118 58 279 82C374 40 420 80 492 51Q711-26 742 197q57 3 99 193H-58Z"/>
+  </g>
+  <g class="moon" transform="translate(11 -17) scale(.98)">
+    <path d="M628 -1a49 49 0 1 0 58 66 53 53 0 0 1-58-66" fill="#FFDB88"/>
+    <path d="M598 35a39 39 0 0 0 25 46" stroke="#F5B867" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g fill="var(--cloud)">
+    <use href="#cloud" transform="translate(493 58) scale(.72)"/>
+    <use href="#cloud" transform="translate(671 109) scale(.92)"/>
+    <use href="#cloud" transform="translate(-38 210) scale(.8)"/>
+    <use href="#cloud" transform="translate(296 130) scale(.65)"/>
+  </g>
+  {stars.map(([x,y,r],i) => <use href="#star" class:list={[i%3===0 && 'twinkle']} transform={`translate(${x} ${y}) scale(${r/10})`} fill={['#ffe39b','#aba2ef','#b6aeec','#8679d3'][i%4]}/>)}
+  <path class="comet" d="M267 51l80-30-77 33-6 5 1-5-6-1 7-2 2-6z" fill="#b1adeb"/>
+  <g fill="var(--tower)">
+    {skyline.map(([x,y,w],i)=>(
+      <g transform={`translate(${x} ${y})`}>
+        {i%3===1 && <><rect x={w*.23} y="-11" width={w*.56} height="12"/><path d={`M${w/2} 0v-36`} stroke="var(--tower)" stroke-width="3"/><circle cx={w/2} cy="-36" r="2" fill="#c591ac"/></>}
+        <rect width={w} height={401-y} rx="2"/>
+        <path d={`M0 0h${w*.27}v${401-y}H0Z`} fill="var(--cloud)" opacity=".46"/>
+        {Array.from({length:Math.floor((387-y)/18)*3},(_,j)=>(
+          (j*7+i*3)%11>4 && <rect x={w*(j%3+.55)/3.35} y={12+Math.floor(j/3)*18} width={w*.105} height="8" rx="1" fill={(i+j*3)%5===3?'#f0b16e':'#8479be'} opacity={i%4===0?'.34':'.55'}/>
+        ))}
+      </g>
+    ))}
+    <path d="M-45 408v-39h27v-42h46v34h80v16h309v-41h66v21h141v-16h76v-39h58v27h28v50h49v29" fill="var(--roofs)"/>
+  </g>
+  <path fill="var(--ground)" d="M-142 398H937l64 141h-1143z"/>
+  <ellipse cx="360" cy="463" rx="380" ry="49" fill="var(--rug)"/>
+  <ellipse cx="360" cy="463" rx="350" ry="39" stroke="var(--rug-line)" stroke-width="3"/>
+  <ellipse cx="299" cy="469" rx="271" ry="28" fill="#120d26" opacity=".38"/>
+  <ellipse cx="567" cy="405" rx="144" ry="14" fill="#120d26" opacity=".35"/>
+</svg>

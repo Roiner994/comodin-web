@@ -1,167 +1,445 @@
 {
   "meta": {
-    "title": "Flashcardia — Expande tu Vocabulario. Nunca Olvides una Palabra.",
-    "description": "El ecosistema de tarjetas de estudio inteligente para capturar, retener y dominar el conocimiento. Convierte la memoria a corto plazo en dominio a largo plazo."
+    "title": "Flashcardia — Habla inglés con tus propias palabras",
+    "description": "Convierte las frases de tus series, YouTube, libros y fotos en tu propio mazo. Practica con pronunciación, dictado, juegos, repaso espaciado y reto con IA.",
+    "sessionTitle": "Flashcardia — Cinco minutos al día con tu inglés real"
   },
   "nav": {
-    "generation": "Generación",
-    "challenge": "Desafío",
-    "system": "Sistema",
-    "download": "Descargar Ahora",
-    "language_en": "EN",
-    "language_es": "ES"
+    "skip": "Ir al contenido principal",
+    "home": "Flashcardia, inicio",
+    "capture": "Capturar",
+    "practice": "Practicar",
+    "books": "Libros",
+    "extension": "Extensión",
+    "faq": "Preguntas",
+    "open": "Abrir la app",
+    "menu": "Menú",
+    "theme": "Cambiar tema claro u oscuro",
+    "langLabel": "Cambiar idioma",
+    "compareA": "Propuesta A · Impacto",
+    "compareB": "Propuesta B · Sesión"
   },
-  "hero": {
-    "title1": "Expande tu Vocabulario.",
-    "title2": "Nunca Olvides una Palabra.",
-    "subtitle": "El ecosistema impulsado por IA para capturar, retener y dominar el conocimiento. Convierte la memoria a corto plazo en dominio a largo plazo."
+  "story": {
+    "hero": {
+      "characterAlt": "Persona en el sofá viendo una serie en inglés con palomitas y reconociendo una expresión",
+      "listen": "Escuchar frase en inglés"
+    },
+    "watch": {
+      "title": "¿Qué dijo?",
+      "body": "Acerca el teléfono a la tele. Si se te escapa una frase, toca «¿Qué dijo?» y Flashcardia te muestra las últimas líneas que escuchó.",
+      "points": [
+        "También puedes usar un archivo .srt o .vtt, o hacer una foto del subtítulo.",
+        "En YouTube, guarda la frase con un enlace al segundo exacto.",
+        "En PC, la extensión añade subtítulos dobles y dictado a YouTube, Netflix, Disney+ y HBO Max."
+      ],
+      "liveLabel": "Ver tu serie",
+      "videoStamp": "El audio no se guarda."
+    },
+    "read": {
+      "title": "También pasa entre páginas.",
+      "body": "Cuando una palabra te frena, tócala. Escucha cómo suena y guárdala con la historia que te hizo recordarla.",
+      "points": [
+        "20 títulos incluidos + sube tus EPUB, TXT o PDF",
+        "Audio normal o lento y diccionario instantáneo al tocar",
+        "Captura por foto de páginas, carteles o menús (la foto no se guarda)"
+      ],
+      "pickHint": "Elige un libro para leer una línea y escuchar la expresión:",
+      "photoLabel": "Captura por foto",
+      "photoNote": "Menú, cartel o libro · la foto no se guarda",
+      "aiWordLabel": "Palabra con IA",
+      "aiWordNote": "Escribes una palabra y crea la ficha al instante",
+      "illustAlt": "Un lector guarda expresiones de un libro, la tele y su computadora."
+    },
+    "practice": {
+      "title": "Del subtítulo a tu voz.",
+      "subtitle": "Vuelve a usar «figure out» en cinco formas de práctica.",
+      "pronTitle": "Pronunciación en voz alta",
+      "pronBody": "Escucha la frase y repítela. En la app verás qué palabras se entendieron y cómo mejorar.",
+      "pronListen": "Escuchar frase",
+      "pronTip": "Si te cuesta «code», escucha cómo termina en /d/ y vuelve a decirla.",
+      "pronAlt": "Mujer con audífonos celebrando después de practicar pronunciación",
+      "dictTitle": "Dictado palabra por palabra",
+      "dictBody": "Escucha el diálogo y escribe la palabra que falta. En la app puedes practicar con videos que se pausan después de cada frase.",
+      "gameTitle": "4 Juegos cortos",
+      "gameBody": "Parejas, Completa la frase, Escucha y elige, y Ordena la frase con tus propias tarjetas.",
+      "gamePrompt": "Toca la opción que encaja:",
+      "gameRight": "¡Eso es! Averigüemos qué pasó.",
+      "gameWrong": "Casi. Prueba otra opción.",
+      "srsTitle": "Repaso espaciado",
+      "srsBody": "Toca la tarjeta para voltearla. Las palabras que más te cuestan vuelven antes; las que dominas se espacian solas.",
+      "srsFlip": "Tocar para voltear",
+      "srsBack": "Volver al frente",
+      "chalTitle": "Reto con IA",
+      "chalBody": "Escribe una frase tuya con la palabra. La IA te puntúa del 1 al 10 y te propone cómo lo diría un nativo.",
+      "chalYours": "Tu frase",
+      "chalBetter": "Más natural"
+    },
+    "rhythm": {
+      "title": "¿Tienes cinco minutos?",
+      "subtitle": "Abre Hoy para ver qué palabras te toca repasar o sigue con el capítulo que dejaste a medias.",
+      "tabs": [
+        [
+          "Hoy",
+          "Racha diaria, pendientes de todos tus mazos y tu última lectura o video."
+        ],
+        [
+          "Capturar",
+          "Ver tu serie, YouTube, Libros, Lecturas, Foto, Palabra con IA y Extensión."
+        ],
+        [
+          "Practicar",
+          "Repaso, Pronunciación, 4 Juegos, Reto IA y Dictado con tu mazo."
+        ],
+        [
+          "Mazos",
+          "Tus mazos propios y Comunidad para importar o compartir."
+        ],
+        [
+          "Perfil",
+          "Tema claro/oscuro, idioma, consumo en «IA y uso» y control de cuenta."
+        ]
+      ],
+      "trustCommunityTitle": "Comunidad con control real",
+      "trustCommunityBody": "Importa mazos y libros públicos o comparte los tuyos. Incluye reporte de contenido y bloqueo de usuarios.",
+      "trustPrivacyTitle": "Privacidad sin letra pequeña",
+      "trustPrivacyBody": "Sin anuncios ni venta de datos. Los .srt se quedan en tu dispositivo, el audio y las fotos no se guardan, y puedes eliminar tu cuenta desde Perfil."
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "items": [
+        [
+          "¿Puedo empezar si todavía no tengo tarjetas?",
+          "Sí. Abre cualquiera de los 20 libros incluidos, importa un mazo de la comunidad o escribe una palabra para que la IA prepare tu primera tarjeta con fonética y ejemplos."
+        ],
+        [
+          "¿Cómo funciona «Ver tu serie» con la tele y la extensión en PC?",
+          "En el teléfono, «Ver tu serie» escucha lo que suena para rescatar frases con «¿Qué dijo?», y también acepta un .srt/.vtt local o una foto del subtítulo. En computadora, la extensión suma subtítulos dobles y dictado en YouTube, Netflix, Disney+ y HBO Max."
+        ],
+        [
+          "¿Hay límites en las funciones con IA?",
+          "Sí, existen topes diarios claros para generación de tarjetas, fotos y evaluaciones. Puedes ver tu uso exacto en Perfil › «IA y uso»."
+        ],
+        [
+          "¿Dónde puedo usar Flashcardia hoy?",
+          "La aplicación web completa funciona hoy en el navegador de tu teléfono y computadora. Las versiones de Google Play y App Store están en preparación."
+        ]
+      ]
+    },
+    "closing": {
+      "title": "Ahora pon tu serie.",
+      "subtitle": "La próxima vez que pienses «¿qué dijo?», ya sabes qué hacer.",
+      "cta": "Abrir Flashcardia",
+      "mascotAlt": "Mascota tarjeta menta de Flashcardia viendo una serie en el sofá con palomitas",
+      "altLink": "Ver versión alternativa (Tablero de Sesión)"
+    }
   },
-  "phone_home": {
-    "due_today": "Para Hoy",
-    "cards_5": "5 Tarjetas",
-    "learned": "Aprendidas",
-    "words_4": "4 Palabras",
-    "your_decks": "Tus Mazos",
-    "phrases": "Frases",
-    "cards_2": "2 tarjetas",
-    "verbs": "Verbos",
-    "cards_3": "3 tarjetas",
-    "b2_words": "Palabras B2",
-    "cards_4": "4 tarjetas",
-    "decks": "Mazos",
-    "challenge": "Desafío",
-    "settings": "Ajustes"
+  "heroSession": {
+    "line1": "Cinco minutos.",
+    "accent": "Tu inglés real.",
+    "description": "Todo lo que capturas viendo series, YouTube o leyendo libros te espera ordenado en tu sesión de hoy, listo para escuchar, escribir y decir en voz alta.",
+    "ctaPrimary": "Abrir la app",
+    "ctaSecondary": "Probar sesión abajo",
+    "storeNote": "Web lista en teléfono y computadora · Próximamente en Google Play y App Store",
+    "masteryTitle": "Tu vocabulario madura a tu ritmo",
+    "masterySteps": [
+      "Nueva",
+      "Aprendiendo",
+      "Dominada"
+    ],
+    "boardTitle": "Sesión de hoy",
+    "streak": "Racha diaria",
+    "tabWatch": "¿Qué dijo?",
+    "tabDictation": "Dictado",
+    "tabVoice": "Pronunciación",
+    "tabsApp": [
+      "Hoy",
+      "Capturar",
+      "Practicar",
+      "Mazos",
+      "Perfil"
+    ]
   },
-  "phone_review": {
-    "definition": "Definición",
-    "reliable_def": "Consistentemente bueno en calidad o rendimiento; capaz de ser confiable",
-    "meaning": "Significado",
-    "reliable_ex1": "\"Es una amiga confiable, siempre ahí para ayudar\"",
-    "reliable_ex2": "\"La empresa es confiable y ofrece productos de alta calidad\"",
-    "again": "De nuevo",
-    "hard": "Difícil",
-    "good": "Bien",
-    "easy": "Fácil"
+  "capture": {
+    "title": "CAPTURA DONDE APAREZCA EL INGLÉS",
+    "titleCalm": "Captura donde aparezca el inglés.",
+    "subtitle": "Cada fuente guarda la expresión con su frase real. Prueba cualquiera aquí.",
+    "deckPill": "Tu mazo de prueba",
+    "deckEmpty": "Toca una expresión para guardarla",
+    "deckUnit": "guardadas",
+    "deckUnitOne": "guardada",
+    "localNote": "Prueba local en tu navegador · sin cuenta.",
+    "listen": "Escuchar",
+    "slow": "Lento 0.75×",
+    "saveBtn": "Guardar en mi mazo",
+    "savedBtn": "En tu mazo",
+    "goPractice": "Practicar ahora",
+    "illustAlt": "Mujer sosteniendo su teléfono y un libro abierto mientras captura frases",
+    "sources": {
+      "series": {
+        "label": "Ver tu serie",
+        "heading": "El teléfono acompaña tu tele.",
+        "body": "Toca «¿Qué dijo?» para rescatar las últimas líneas, sube un .srt/.vtt local o saca una foto al subtítulo.",
+        "liveStatus": "Escuchando · 00:14:22",
+        "whatSaidBtn": "¿Qué dijo?",
+        "whatSaidHint": "Toca «¿Qué dijo?» o cualquier expresión subrayada",
+        "extras": [
+          "Archivo .srt / .vtt local sin subir nada",
+          "Foto rápida al subtítulo",
+          "Detecta phrasal verbs"
+        ]
+      },
+      "youtube": {
+        "label": "YouTube",
+        "heading": "Subtítulos dobles y modo Cine.",
+        "body": "Configura inglés y español en Visible, Borroso u Oculto y guarda con enlace al segundo del video.",
+        "enLabel": "Inglés",
+        "esLabel": "Español",
+        "modes": [
+          "Visible",
+          "Borroso",
+          "Oculto"
+        ],
+        "blurHint": "Toca el texto borroso para revelarlo",
+        "videoLink": "Ver en el video · 04:18"
+      },
+      "books": {
+        "label": "20 Libros",
+        "heading": "Lee libros completos sin cortar el hilo.",
+        "body": "20 cuentos graduados (A2, B1 y B2) y clásicos, más tus EPUB, TXT o PDF.",
+        "chapterHint": "Elige una portada:",
+        "uploadNote": "Sube tus EPUB, TXT o PDF y comparte libros con la comunidad."
+      },
+      "photo": {
+        "label": "Fotos",
+        "heading": "De un menú o libro impreso a tu mazo.",
+        "body": "Apunta a un texto y elige qué palabras guardar. La foto nunca se guarda.",
+        "sceneLabel": "Texto detectado",
+        "pickHint": "Marca qué guardar:"
+      },
+      "extension": {
+        "label": "Extensión PC",
+        "heading": "YouTube, Netflix, Disney+ y HBO Max.",
+        "body": "Subtítulos dobles, ficha y dictado directo en tu navegador con tu misma cuenta.",
+        "sites": [
+          "YouTube",
+          "Netflix",
+          "Disney+",
+          "HBO Max",
+          "Cualquier web"
+        ],
+        "overlayNote": "Misma cuenta · subtítulos dobles y dictado."
+      },
+      "word": {
+        "label": "Palabra con IA",
+        "heading": "Escribe una palabra y la IA arma la tarjeta.",
+        "body": "Definición, fonética IPA, traducción y ejemplos reales en segundos.",
+        "pickPrompt": "Elige una expresión:"
+      }
+    }
   },
-  "phone_setup": {
-    "challenge_setup": "Preparar Desafío",
-    "verbs": "Verbos",
-    "cards_available_3": "tarjetas disponibles",
-    "new": "Nuevas",
-    "active": "Activas",
-    "review": "Repaso",
-    "number_of_cards": "Número de Tarjetas",
-    "all": "Todas",
-    "difficulty_mode": "Modo de Dificultad",
-    "easy": "Fácil",
-    "hard": "Difícil",
-    "info": "Solo termina todas las tarjetas. Sin requisitos de puntuación.<br/>Genial para practicar.",
-    "start_challenge": "Comenzar Desafío"
+  "practice": {
+    "title": "YA LA GUARDASTE. AHORA HAZLA TUYA.",
+    "titleCalm": "Ya la guardaste. Ahora úsala al hablar.",
+    "subtitle": "Cada ejercicio nace de tus propias tarjetas.",
+    "activeWordLabel": "Practicando con:",
+    "switchWord": "Cambiar tarjeta",
+    "illustAlt": "Mujer con audífonos celebrando",
+    "tabs": {
+      "pronunciation": "Pronunciación",
+      "dictation": "Dictado",
+      "games": "4 Juegos",
+      "srs": "Repaso SRS",
+      "challenge": "Reto IA"
+    },
+    "pronunciation": {
+      "heading": "Habla en voz alta.",
+      "body": "Escucha el modelo, repítelo y mira qué palabras se entendieron.",
+      "listenNormal": "Escuchar normal",
+      "listenSlow": "Lento 0.75×",
+      "tryBtn": "Probar pronunciación",
+      "tryMicHint": "Evaluación guiada al instante",
+      "simulateBtn": "Ver ejemplo de corrección",
+      "retryBtn": "Reintentar",
+      "scoreLabel": "Puntaje",
+      "tipPrefix": "Consejo:"
+    },
+    "dictation": {
+      "heading": "Entrena el oído palabra por palabra.",
+      "body": "Escribe lo que oíste y compáralo con el subtítulo real.",
+      "playLine": "Escuchar línea",
+      "placeholder": "Escribe lo que escuchaste…",
+      "checkBtn": "Comprobar",
+      "demoFillBtn": "Probar con un error típico",
+      "resetBtn": "Limpiar",
+      "perfect": "¡Exacto! 100 %.",
+      "resultPrefix": "Coincidencia:",
+      "diffHint": "Lo tachado es lo que escribiste; debajo aparece la palabra real."
+    },
+    "games": {
+      "heading": "Cuatro juegos cortos con tu mazo.",
+      "body": "Parejas, Completa la frase, Escucha y elige, y Ordena la frase.",
+      "allGames": [
+        "Parejas",
+        "Completa la frase",
+        "Escucha y elige",
+        "Ordena la frase"
+      ],
+      "prompt": "Completa la frase:",
+      "wrong": "Esa no encaja. Prueba otra.",
+      "right": "¡Acertaste!",
+      "nextBtn": "Otra frase"
+    },
+    "srs": {
+      "heading": "Repaso espaciado.",
+      "body": "Las difíciles vuelven antes; las que dominas se espacian solas.",
+      "tapFlip": "Tocar para voltear",
+      "tapBack": "Volver al frente",
+      "sourceLabel": "Fuente",
+      "ratings": [
+        {
+          "label": "De nuevo",
+          "next": "1 min"
+        },
+        {
+          "label": "Difícil",
+          "next": "12 h"
+        },
+        {
+          "label": "Bien",
+          "next": "2 días"
+        },
+        {
+          "label": "Fácil",
+          "next": "5 días"
+        }
+      ],
+      "scheduled": "Programada:"
+    },
+    "challenge": {
+      "heading": "Usa tu palabra en una frase tuya.",
+      "body": "La IA puntúa del 1 al 10 y sugiere una forma más natural.",
+      "prompt": "Escribe una frase con:",
+      "evaluateBtn": "Evaluar frase",
+      "sampleBtn": "Usar ejemplo",
+      "scoreTitle": "Nota IA",
+      "betterTitle": "Más natural"
+    }
   },
-  "phone_score": {
-    "make_sentence": "Haz una frase con:",
-    "create": "Crear",
-    "create_def": "hacer o traer a la existencia algo nuevo",
-    "sentence": "Yo creo una palabra",
-    "score": "Puntuación:",
-    "feedback": "La palabra 'crear' se usa en la oración, pero no está completamente claro a qué te refieres con 'crear una palabra'. La frase podría mejorarse para una mayor claridad y especificidad.",
-    "better_way": "Mejor forma de decirlo",
-    "better_sentence": "Voy a crear una nueva palabra para nuestro juego.",
-    "next_card": "Siguiente Tarjeta"
+  "ecosystem": {
+    "title": "UN SOLO CICLO EN CINCO PESTAÑAS",
+    "titleCalm": "Pensada para sesiones cortas de verdad.",
+    "subtitle": "Cinco pestañas claras sin menús escondidos.",
+    "tabs": [
+      {
+        "name": "Hoy",
+        "desc": "Racha, pendientes y tu última lectura o video."
+      },
+      {
+        "name": "Capturar",
+        "desc": "Ver tu serie, YouTube, Libros, Lecturas, Foto, Palabra y Extensión."
+      },
+      {
+        "name": "Practicar",
+        "desc": "Repaso, Pronunciación, Juegos, Reto y Dictado."
+      },
+      {
+        "name": "Mazos",
+        "desc": "Tus mazos propios y Comunidad."
+      },
+      {
+        "name": "Perfil",
+        "desc": "Tema, idioma, «IA y uso» y privacidad."
+      }
+    ],
+    "communityTitle": "Comunidad segura y tuya",
+    "communityBody": "Explora e importa mazos y libros compartidos, con Reportar y Bloquear.",
+    "privacyTitle": "Privacidad clara",
+    "privacyBody": "Sin anuncios ni venta de datos. Tus .srt se quedan en tu dispositivo y puedes eliminar tu cuenta desde Perfil."
   },
-  "phone_captions": {
-    "manage_decks": "Gestiona tus mazos",
-    "study_spaced": "Estudia con repetición espaciada",
-    "challenge_yourself": "Desafíate a ti mismo",
-    "receive_feedback": "Recibe retroalimentación de IA"
+  "faq": {
+    "title": "PREGUNTAS FRECUENTES",
+    "titleCalm": "Preguntas frecuentes",
+    "items": [
+      [
+        "¿Puedo empezar sin tarjetas?",
+        "Sí. Abre uno de los 20 libros incluidos, importa un mazo de la comunidad o escribe una palabra para que la IA prepare tu tarjeta."
+      ],
+      [
+        "¿Cómo funciona «Ver tu serie» con la tele?",
+        "Toca «¿Qué dijo?» en tu teléfono junto a la tele, sube un .srt/.vtt local o saca una foto al subtítulo."
+      ],
+      [
+        "¿Hay límites en las funciones con IA?",
+        "Sí, con topes diarios visibles en Perfil › «IA y uso»."
+      ],
+      [
+        "¿Dónde puedo usar Flashcardia hoy?",
+        "En la app web (teléfono y computadora). Google Play y App Store están en preparación."
+      ]
+    ]
   },
-  "generation": {
-    "create_magic_card": "Crear Tarjeta Mágica",
-    "listening": "Escuchando...",
-    "piece_of_cake_ex": "\"Pan comido\"",
-    "ai_generated": "Generado por IA",
-    "piece_of_cake": "Piece of cake",
-    "meaning_translation": "Significado y Traducción",
-    "pan_comido": "Pan comido",
-    "pan_comido_def": "Una tarea o situación que es fácil de hacer o manejar.",
-    "selected_examples": "Ejemplos Seleccionados",
-    "math_exam": "El examen de matemáticas fue <span class=\"text-primary font-bold\">pan comido</span>, terminé temprano.",
-    "interview": "No te preocupes por la entrevista, será <span class=\"text-primary font-bold\">pan comido</span>.",
-    "save_card": "Guardar Tarjeta",
-    "badge": "Generación Inteligente",
-    "title1": "De la Palabra al Mundo.",
-    "title2": "Captura con la voz.",
-    "subtitle": "No pierdas tiempo escribiendo definiciones. Simplemente habla o escribe una palabra y deja que la IA haga el trabajo pesado para expandirla a una herramienta de estudio integral.",
-    "feature1_title": "Fonética y Concepto",
-    "feature1_desc": "Guías de pronunciación precisas y definiciones claras y conscientes del contexto.",
-    "feature2_title": "Significado Instantáneo",
-    "feature2_desc": "Traducción directa a tu idioma nativo generada instantáneamente por la IA.",
-    "feature3_title": "Ejemplos Reales",
-    "feature3_desc": "Aprende cómo se usa la palabra en la vida real con ejemplos de uso contextual creados automáticamente para tu nivel."
-  },
-  "challenge_mode": {
-    "badge": "Modo Desafío",
-    "title1": "De la Memoria Pasiva.",
-    "title2": "Al Dominio Activo.",
-    "subtitle": "Ve más allá de la simple memorización. Pon a prueba tu capacidad de usar tu vocabulario en oraciones reales y asegúrate de entender verdaderamente el matiz y el contexto de cada palabra.",
-    "feature1_title": "Elige tu Intensidad",
-    "feature1_desc": "Practica casualmente en Modo Fácil o enfréntate al estricto juez de IA en Modo Difícil, donde debes obtener > 5.5 para aprobar.",
-    "feature2_title": "El Contexto es el Rey",
-    "feature2_desc": "Dada una palabra y su definición, tu tarea es escribir una oración completa y gramaticalmente correcta.",
-    "feature3_title": "Crítica Instantánea de IA",
-    "feature3_desc": "Recibe retroalimentación inmediata sobre la gramática y la claridad. La IA incluso sugiere una alternativa más nativa para mejorar tu fluidez.",
-    "step2_context": "Paso 2: Contexto",
-    "make_sentence": "Haz una frase con:",
-    "create": "Crear",
-    "create_def": "hacer o traer a la existencia algo nuevo",
-    "sentence": "Voy a crear una nueva palabra para esta situación.",
-    "passed": "Aprobado",
-    "ai_feedback": "Retroalimentación IA",
-    "score": "Puntuación: 6/10",
-    "suggestion": "Sugerencia",
-    "suggestion_text": "La frase es gramaticalmente correcta, pero suena un poco poco natural.",
-    "better_way": "Mejor forma de decirlo",
-    "better_way_text": "\"Voy a acuñar un nuevo término para esto.\"",
-    "next_round": "Siguiente Ronda"
-  },
-  "system": {
-    "badge": "Sistema Inteligente",
-    "title1": "Todo lo que necesitas para",
-    "title2": "mantener el enfoque y mejorar.",
-    "subtitle": "El motor inteligente que impulsa tu viaje de aprendizaje. Construido con la ciencia cognitiva para optimizar tu retención de manera nativa.",
-    "smart_scheduler": "Planificador Inteligente",
-    "scheduler_desc": "Identifica automáticamente qué tarjetas estás a punto de olvidar y las programa para revisión en el momento perfecto.",
-    "again": "De nuevo",
-    "hard": "Difícil",
-    "good": "Bien",
-    "easy": "Fácil",
-    "sync_secure": "Sincronizado y Seguro",
-    "sync_desc": "Tu progreso viaja contigo. Sincroniza perfectamente entre tu iPhone, iPad y la web. Siempre encriptado y seguro.",
-    "challenge_mode": "Modo Desafío",
-    "challenge_desc": "Supera tus límites con la configuración de intensidad. Rondas rápidas para probar tus reflejos y tus habilidades de memoria profunda.",
-    "difficulty_mode": "Modo de Dificultad",
-    "easy_mode": "Fácil",
-    "hard_mode": "Difícil"
+  "closing": {
+    "title": "TU PRÓXIMA TARJETA ESTÁ EN LO QUE VES HOY.",
+    "titleCalm": "Tu próxima tarjeta está en lo que ves hoy.",
+    "subtitle": "Abre la app web gratis, guarda tu primera frase y pruébala en voz alta.",
+    "cta": "Abrir Flashcardia",
+    "secondary": "Explorar Propuesta A",
+    "mascotAlt": "Mascota tarjeta menta de Flashcardia en el sofá"
   },
   "footer": {
-    "get_it_on": "Disponible en",
-    "download_on": "Descárgalo de",
-    "product": "Producto",
-    "features": "Características",
-    "pricing": "Precios",
-    "showcase": "Exhibición",
-    "changelog": "Cambios",
-    "company": "Empresa",
-    "about": "Acerca de",
-    "careers": "Carreras",
-    "blog": "Blog",
-    "contact": "Contacto",
-    "legal": "Legal",
     "privacy": "Privacidad",
-    "terms": "Términos",
-    "cookies": "Cookies",
-    "rights": "© 2025 Flashcardia Inc. Todos los derechos reservados.",
-    "privacy_policy": "Política de Privacidad",
-    "terms_of_service": "Términos de Servicio"
+    "terms": "Condiciones",
+    "delete": "Eliminar cuenta",
+    "support": "Contacto",
+    "top": "Volver arriba",
+    "audioUnavailable": "Tu navegador no devolvió una voz en inglés. Prueba en Chrome, Safari o Edge."
+  },
+  "episode": {
+    "first": "De tu serie",
+    "second": "a tu inglés.",
+    "lead": "Guarda frases de series, videos y libros. Flashcardia las convierte en tarjetas para practicar hasta que te salgan solas.",
+    "meaning": "descifrar · averiguar",
+    "translation": "¿Puedes descifrar el código?",
+    "pause": "Pausar animaciones",
+    "play": "Reproducir animaciones",
+    "follow": "Baja para seguir la frase",
+    "keep": "De la tele",
+    "phone": "a tu mazo.",
+    "explanation": "Con «¿Qué dijo?» recuperas el diálogo de tu serie. En tu teléfono guardas «figure out» con su significado y la frase donde la oíste.",
+    "source": "Tu serie",
+    "saved": "Guardada en tu mazo",
+    "turn": "¿Cómo",
+    "recall": "se decía?",
+    "choose": "¿Qué falta al final de «This code is hard to…»? Piensa en la respuesta y sigue bajando para abrir la caja fuerte.",
+    "complete": "Completa la frase",
+    "correct": "¡Exacto!",
+    "solved": "¡Se abrió! Ya usaste «figure out» en dos frases distintas. En las dos significa «descifrar».",
+    "win": "Ahora dilo",
+    "winEnd": "en voz alta.",
+    "outro": "«This code is hard to figure out.» En la app puedes grabarte y ver qué palabras se entendieron y cuáles conviene repetir.",
+    "repeat": "Pronunciación",
+    "spoken": "Este código es difícil de descifrar.",
+    "stops": [
+      "La tele",
+      "Tu tarjeta",
+      "Práctica",
+      "Tu voz"
+    ],
+    "demo": "El viaje de una frase",
+    "summary": "En la tele suena «Can you figure out the code?». Guardas «figure out» en tu teléfono con su significado, «descifrar». La practicas en «This code is hard to figure out» y la repites en voz alta.",
+    "example": "Ejemplo",
+    "retry": "Si te cuesta «code», escucha cómo termina en /d/ y vuelve a decirla.",
+    "nextLine": "Otra frase",
+    "tv": "Ver tu serie",
+    "practiceLine": "Can you figure out the code?",
+    "hint": "Toca la traducción para revelarla",
+    "hearSlow": "Más lento",
+    "write": "Escribe la palabra que falta",
+    "check": "Comprobar",
+    "right": "¡Exacto! «Figure out» significa descifrar el código en esta escena.",
+    "wrong": "Escucha otra vez. La palabra empieza por «o».",
+    "reveal": "Ver solución",
+    "answer": "La palabra que falta es «out».",
+    "retryDict": "Repetir dictado"
   }
 }

@@ -1,167 +1,445 @@
 {
   "meta": {
-    "title": "Flashcardia — Expand Your Vocabulary. Never Forget a Word.",
-    "description": "The intelligent flashcard ecosystem for capturing, retaining, and mastering knowledge. Convert short-term memory into long-term mastery."
+    "title": "Flashcardia — Speak English with your own words",
+    "description": "Turn phrases from shows, YouTube, books, and photos into your own deck. Practice with pronunciation, dictation, games, spaced repetition, and AI challenges.",
+    "sessionTitle": "Flashcardia — Five minutes a day with your real English"
   },
   "nav": {
-    "generation": "Generation",
-    "challenge": "Challenge",
-    "system": "System",
-    "download": "Download Now",
-    "language_en": "EN",
-    "language_es": "ES"
+    "skip": "Skip to main content",
+    "home": "Flashcardia, home",
+    "capture": "Capture",
+    "practice": "Practice",
+    "books": "Books",
+    "extension": "Extension",
+    "faq": "FAQ",
+    "open": "Open the app",
+    "menu": "Menu",
+    "theme": "Toggle dark or light theme",
+    "langLabel": "Switch language",
+    "compareA": "Concept A · High Impact",
+    "compareB": "Concept B · 5-Min Board"
   },
-  "hero": {
-    "title1": "Expand Your Vocabulary.",
-    "title2": "Never Forget a Word.",
-    "subtitle": "The AI-powered ecosystem for capturing, retaining, and mastering knowledge. Convert short-term memory into long-term mastery."
+  "story": {
+    "hero": {
+      "characterAlt": "Person on a sofa watching an English show with popcorn and spotting an expression",
+      "listen": "Play English phrase"
+    },
+    "watch": {
+      "title": "What did they say?",
+      "body": "Put your phone near the TV. Miss a line? Tap “What did they say?” to see the last few lines your phone heard.",
+      "points": [
+        "Use a local .srt or .vtt file, or snap a photo of the subtitle.",
+        "On YouTube, save a phrase with a link to the exact moment.",
+        "On desktop, use the extension for dual subtitles and dictation on YouTube, Netflix, Disney+, and HBO Max."
+      ],
+      "liveLabel": "Watch your show",
+      "videoStamp": "Audio isn’t stored."
+    },
+    "read": {
+      "title": "Find a phrase on every page.",
+      "body": "Tap a word that slows you down. Hear how it sounds and save it with the story that made it memorable.",
+      "points": [
+        "20 built-in books + upload your own EPUB, TXT, or PDF",
+        "Normal or slow narration and instant tap-to-translate dictionary",
+        "Photo capture for menus, signs, and paperbacks (photos are never stored)"
+      ],
+      "pickHint": "Pick a cover to read an excerpt and hear the expression:",
+      "photoLabel": "Photo capture",
+      "photoNote": "Menu, sign, or paperback · photo is never stored",
+      "aiWordLabel": "AI Word",
+      "aiWordNote": "Type any word and get phonetics & examples instantly",
+      "illustAlt": "A reader saves phrases from a book, TV, and a laptop."
+    },
+    "practice": {
+      "title": "From subtitles to speaking.",
+      "subtitle": "Try “figure out” in five kinds of practice.",
+      "pronTitle": "Speak it out loud",
+      "pronBody": "Listen and repeat the phrase. The app shows you which words came through and how to improve.",
+      "pronListen": "Play phrase",
+      "pronTip": "Practice the /d/ at the end of “code”. Listen and try saying it again.",
+      "pronAlt": "Woman with headphones celebrating after practicing pronunciation",
+      "dictTitle": "Word-by-word dictation",
+      "dictBody": "Listen to the dialogue and type the missing word. In the app the video pauses after each line.",
+      "gameTitle": "4 Short games",
+      "gameBody": "Match Pairs, Fill the Blank, Listen & Pick, and Sentence Order built from your deck.",
+      "gamePrompt": "Tap the expression that fits:",
+      "gameRight": "Exactly! Let’s find out what happened.",
+      "gameWrong": "Close. Try another option.",
+      "srsTitle": "Spaced repetition",
+      "srsBody": "Tap the card to flip it. Tough words return sooner; mastered ones space out automatically.",
+      "srsFlip": "Tap to flip",
+      "srsBack": "Back to front",
+      "chalTitle": "AI Challenge",
+      "chalBody": "Write your own sentence with a saved word. AI scores it 1–10 and shows how a native speaker would say it.",
+      "chalYours": "Your line",
+      "chalBetter": "More natural"
+    },
+    "rhythm": {
+      "title": "Got five minutes?",
+      "subtitle": "Start in Today to find words due for review or pick up where you left off.",
+      "tabs": [
+        [
+          "Today",
+          "Daily streak, due cards across decks, and your last open book or video."
+        ],
+        [
+          "Capture",
+          "Watch your show, YouTube, Books, Readings, Photo, AI Word, and Extension."
+        ],
+        [
+          "Practice",
+          "Review, Pronunciation, 4 Games, AI Challenge, and Dictation."
+        ],
+        [
+          "Decks",
+          "Your own decks plus Community decks to import or share."
+        ],
+        [
+          "Profile",
+          "Light/dark theme, language, daily “AI & usage” limits, and account control."
+        ]
+      ],
+      "trustCommunityTitle": "Safe learner community",
+      "trustCommunityBody": "Import public decks and books or share yours — with built-in reporting and user blocking.",
+      "trustPrivacyTitle": "Clear privacy from day one",
+      "trustPrivacyBody": "No ads, no selling data. Local .srt files never leave your device, audio and photos aren't stored, and account deletion is one tap in Profile."
+    },
+    "faq": {
+      "title": "Common questions",
+      "items": [
+        [
+          "Can I start before I have any cards?",
+          "Yes. Open any of the 20 built-in books, import a community deck, or type a word and let AI build your first card with phonetics and examples."
+        ],
+        [
+          "How does “Watch your show” work with TV and the desktop extension?",
+          "On your phone beside the TV, tap “What did they say?” to pull the last lines, load a local .srt/.vtt file, or snap a photo of the subtitle. On desktop, our extension adds dual subtitles and dictation to YouTube, Netflix, Disney+, and HBO Max."
+        ],
+        [
+          "Are there daily limits on AI features?",
+          "Yes, clear daily caps apply to AI card generation, photo OCR, and sentence grading. Check your exact usage anytime in Profile › “AI & usage”."
+        ],
+        [
+          "Where can I use Flashcardia today?",
+          "The full web app runs today on mobile and desktop browsers. Google Play and App Store apps are in preparation."
+        ]
+      ]
+    },
+    "closing": {
+      "title": "Now press play.",
+      "subtitle": "Next time you wonder what they just said, you’ll know what to do.",
+      "cta": "Open Flashcardia",
+      "mascotAlt": "Flashcardia mint card mascot watching a show on a sofa with popcorn",
+      "altLink": "View alternate concept (5-Min Board)"
+    }
   },
-  "phone_home": {
-    "due_today": "Due Today",
-    "cards_5": "5 Cards",
-    "learned": "Learned",
-    "words_4": "4 Words",
-    "your_decks": "Your Decks",
-    "phrases": "Phrases",
-    "cards_2": "2 cards",
-    "verbs": "Verbs",
-    "cards_3": "3 cards",
-    "b2_words": "B2 words",
-    "cards_4": "4 cards",
-    "decks": "Decks",
-    "challenge": "Challenge",
-    "settings": "Settings"
+  "heroSession": {
+    "line1": "Five minutes.",
+    "accent": "Your real English.",
+    "description": "Everything you capture from shows, YouTube, or books waits in your Today session — ready to listen, type, and say out loud.",
+    "ctaPrimary": "Open the app",
+    "ctaSecondary": "Try a session below",
+    "storeNote": "Web app live on phone & desktop · Google Play & App Store coming soon",
+    "masteryTitle": "Your vocabulary grows at your pace",
+    "masterySteps": [
+      "New",
+      "Learning",
+      "Mastered"
+    ],
+    "boardTitle": "Today's session",
+    "streak": "Daily streak",
+    "tabWatch": "What did they say?",
+    "tabDictation": "Dictation",
+    "tabVoice": "Pronunciation",
+    "tabsApp": [
+      "Today",
+      "Capture",
+      "Practice",
+      "Decks",
+      "Profile"
+    ]
   },
-  "phone_review": {
-    "definition": "Definition",
-    "reliable_def": "Consistently good in quality or performance; able to be trusted",
-    "meaning": "Meaning",
-    "reliable_ex1": "\"She's a reliable friend, always there to help\"",
-    "reliable_ex2": "\"The company is reliable and delivers high-quality products\"",
-    "again": "Again",
-    "hard": "Hard",
-    "good": "Good",
-    "easy": "Easy"
+  "capture": {
+    "title": "CAPTURE ENGLISH WHEREVER IT HAPPENS",
+    "titleCalm": "Capture English wherever it happens.",
+    "subtitle": "Every source saves the phrase with its real context.",
+    "deckPill": "Your test deck",
+    "deckEmpty": "Tap any expression to save it",
+    "deckUnit": "saved",
+    "deckUnitOne": "saved",
+    "localNote": "Local browser demo · no account needed.",
+    "listen": "Listen",
+    "slow": "Slow 0.75×",
+    "saveBtn": "Save to my deck",
+    "savedBtn": "In your deck",
+    "goPractice": "Practice now",
+    "illustAlt": "Woman holding her phone and an open book",
+    "sources": {
+      "series": {
+        "label": "Watch your show",
+        "heading": "Your phone sits beside the TV.",
+        "body": "Tap “What did they say?”, load a local .srt/.vtt file, or snap a subtitle photo.",
+        "liveStatus": "Listening · 00:14:22",
+        "whatSaidBtn": "What did they say?",
+        "whatSaidHint": "Tap “What did they say?”",
+        "extras": [
+          "Local .srt / .vtt sync",
+          "Subtitle photo",
+          "Phrasal verbs"
+        ]
+      },
+      "youtube": {
+        "label": "YouTube",
+        "heading": "Dual subtitles and Cinema mode.",
+        "body": "Set English and Spanish to Visible, Blurred, or Hidden and jump back to the exact second.",
+        "enLabel": "English",
+        "esLabel": "Spanish",
+        "modes": [
+          "Visible",
+          "Blurred",
+          "Hidden"
+        ],
+        "blurHint": "Tap blurred line to peek",
+        "videoLink": "Jump to video · 04:18"
+      },
+      "books": {
+        "label": "20 Books",
+        "heading": "Read full books without losing flow.",
+        "body": "20 graded stories (A2–B2) and classics plus your EPUB, TXT, or PDF.",
+        "chapterHint": "Pick a cover:",
+        "uploadNote": "Upload your own EPUB, TXT, or PDF."
+      },
+      "photo": {
+        "label": "Photos",
+        "heading": "From a menu or paperback to your deck.",
+        "body": "Snap a photo and pick words to save. Your photo is never stored.",
+        "sceneLabel": "Text read from photo",
+        "pickHint": "Pick words:"
+      },
+      "extension": {
+        "label": "PC Extension",
+        "heading": "YouTube, Netflix, Disney+, and HBO Max.",
+        "body": "Dual subtitles, word lookup, and dictation synced to your account.",
+        "sites": [
+          "YouTube",
+          "Netflix",
+          "Disney+",
+          "HBO Max",
+          "Any webpage"
+        ],
+        "overlayNote": "Same account · dual subtitles + dictation."
+      },
+      "word": {
+        "label": "AI Word",
+        "heading": "Type a word and AI builds the card.",
+        "body": "Clear meaning, IPA phonetics, translation, and real examples.",
+        "pickPrompt": "Pick an expression:"
+      }
+    }
   },
-  "phone_setup": {
-    "challenge_setup": "Challenge Setup",
-    "verbs": "Verbs",
-    "cards_available_3": "cards available",
-    "new": "New",
-    "active": "Active",
-    "review": "Review",
-    "number_of_cards": "Number of Cards",
-    "all": "All",
-    "difficulty_mode": "Difficulty Mode",
-    "easy": "Easy",
-    "hard": "Hard",
-    "info": "Just finish all cards. No score requirements.<br/>Great for practice.",
-    "start_challenge": "Start Challenge"
+  "practice": {
+    "title": "YOU SAVED IT. NOW MAKE IT STICK.",
+    "titleCalm": "You saved it. Now use it out loud.",
+    "subtitle": "Every drill comes from your own cards.",
+    "activeWordLabel": "Practicing:",
+    "switchWord": "Next card",
+    "illustAlt": "Woman with headphones celebrating",
+    "tabs": {
+      "pronunciation": "Pronunciation",
+      "dictation": "Dictation",
+      "games": "4 Games",
+      "srs": "Spaced Review",
+      "challenge": "AI Challenge"
+    },
+    "pronunciation": {
+      "heading": "Say it out loud.",
+      "body": "Listen, record yourself, and get word-by-word feedback.",
+      "listenNormal": "Listen normal",
+      "listenSlow": "Slow 0.75×",
+      "tryBtn": "Test pronunciation",
+      "tryMicHint": "Instant guided feedback",
+      "simulateBtn": "Preview scoring",
+      "retryBtn": "Try again",
+      "scoreLabel": "Score",
+      "tipPrefix": "Tip:"
+    },
+    "dictation": {
+      "heading": "Train your ear word by word.",
+      "body": "Type what you heard and compare against the real subtitle.",
+      "playLine": "Play line",
+      "placeholder": "Type what you heard…",
+      "checkBtn": "Check",
+      "demoFillBtn": "Try realistic typo",
+      "resetBtn": "Clear",
+      "perfect": "100% match.",
+      "resultPrefix": "Accuracy:",
+      "diffHint": "Struck-through words show what you typed above the real subtitle."
+    },
+    "games": {
+      "heading": "Four short games from your deck.",
+      "body": "Match Pairs, Fill the Blank, Listen & Pick, and Sentence Order.",
+      "allGames": [
+        "Match Pairs",
+        "Fill the Blank",
+        "Listen & Pick",
+        "Sentence Order"
+      ],
+      "prompt": "Complete the sentence:",
+      "wrong": "Try another option.",
+      "right": "Nailed it!",
+      "nextBtn": "Next phrase"
+    },
+    "srs": {
+      "heading": "Spaced repetition.",
+      "body": "Tough cards return sooner; mastered ones space out automatically.",
+      "tapFlip": "Tap to flip",
+      "tapBack": "Back to front",
+      "sourceLabel": "Source",
+      "ratings": [
+        {
+          "label": "Again",
+          "next": "1 min"
+        },
+        {
+          "label": "Hard",
+          "next": "12 h"
+        },
+        {
+          "label": "Good",
+          "next": "2 days"
+        },
+        {
+          "label": "Easy",
+          "next": "5 days"
+        }
+      ],
+      "scheduled": "Scheduled:"
+    },
+    "challenge": {
+      "heading": "Use your word in a real sentence.",
+      "body": "AI scores 1–10 and offers a more native phrasing.",
+      "prompt": "Write a sentence with:",
+      "evaluateBtn": "Evaluate",
+      "sampleBtn": "Sample",
+      "scoreTitle": "AI Score",
+      "betterTitle": "More natural"
+    }
   },
-  "phone_score": {
-    "make_sentence": "Make a sentence with:",
-    "create": "Create",
-    "create_def": "to make or bring into existence something new",
-    "sentence": "I create a word",
-    "score": "Score:",
-    "feedback": "The word 'create' is used in the sentence, but it's not entirely clear what you mean by 'create a word'. The phrase could be improved for better clarity and specificity.",
-    "better_way": "Better way to say it",
-    "better_sentence": "I am going to create a new word for our game.",
-    "next_card": "Next Card"
+  "ecosystem": {
+    "title": "ONE CLEAN LOOP IN FIVE TABS",
+    "titleCalm": "Built for real five-minute sessions.",
+    "subtitle": "Five clear tabs with zero buried menus.",
+    "tabs": [
+      {
+        "name": "Today",
+        "desc": "Daily streak, due cards, and your last open book or video."
+      },
+      {
+        "name": "Capture",
+        "desc": "Watch your show, YouTube, Books, Readings, Photo, Word, and Extension."
+      },
+      {
+        "name": "Practice",
+        "desc": "Review, Pronunciation, Games, Challenge, and Dictation."
+      },
+      {
+        "name": "Decks",
+        "desc": "Personal decks and Community."
+      },
+      {
+        "name": "Profile",
+        "desc": "Theme, language, “AI & usage”, and privacy."
+      }
+    ],
+    "communityTitle": "Safe learner community",
+    "communityBody": "Import public decks and books with reporting and blocking.",
+    "privacyTitle": "Clear privacy",
+    "privacyBody": "No ads, no selling data. Local .srt files stay on your device, and account deletion lives in Profile."
   },
-  "phone_captions": {
-    "manage_decks": "Manage your decks",
-    "study_spaced": "Study with spaced repetition",
-    "challenge_yourself": "Challenge yourself",
-    "receive_feedback": "Receive AI feedback"
+  "faq": {
+    "title": "FREQUENTLY ASKED QUESTIONS",
+    "titleCalm": "Frequently asked questions",
+    "items": [
+      [
+        "Can I start before I have any cards?",
+        "Yes. Open any of the 20 built-in books, import a community deck, or type a word for AI to build your first card."
+      ],
+      [
+        "How does “Watch your show” work?",
+        "Tap “What did they say?” beside the TV, load a local .srt/.vtt file, or snap a photo of the subtitle."
+      ],
+      [
+        "Are there daily limits on AI features?",
+        "Yes, clear daily limits visible in Profile › “AI & usage”."
+      ],
+      [
+        "Where can I use Flashcardia today?",
+        "The full web app runs today on phone and desktop. Google Play and App Store are coming soon."
+      ]
+    ]
   },
-  "generation": {
-    "create_magic_card": "Create Magic Card",
-    "listening": "Listening...",
-    "piece_of_cake_ex": "\"Piece of cake\"",
-    "ai_generated": "AI Generated",
-    "piece_of_cake": "Piece of cake",
-    "meaning_translation": "Meaning & Translation",
-    "pan_comido": "Pan comido",
-    "pan_comido_def": "A task or situation that is easy to do or deal with.",
-    "selected_examples": "Selected Examples",
-    "math_exam": "The math exam was a <span class=\"text-primary font-bold\">piece of cake</span>, I finished early.",
-    "interview": "Don't worry about the interview, it'll be a <span class=\"text-primary font-bold\">piece of cake</span>.",
-    "save_card": "Save Card to Deck",
-    "badge": "Intelligent Generation",
-    "title1": "From Word to World.",
-    "title2": "Capture with voice.",
-    "subtitle": "Don't waste time typing definitions. Simply speak or type a word, and let the AI do the heavy lifting to expand it into a comprehensive study tool.",
-    "feature1_title": "Phonetics & Concept",
-    "feature1_desc": "Accurate pronunciation guides and clear, context-aware definitions.",
-    "feature2_title": "Instant Meaning",
-    "feature2_desc": "Direct translation into your native language instantly generated by AI.",
-    "feature3_title": "Real-world Examples",
-    "feature3_desc": "Learn how the word is used in real life with contextual usage examples automatically created for your level."
-  },
-  "challenge_mode": {
-    "badge": "Challenge Mode",
-    "title1": "From Passive Memory.",
-    "title2": "To Active Mastery.",
-    "subtitle": "Move beyond simple memorization. Test your ability to use your vocabulary in real sentences and ensure you truly understand the nuance and context of every word.",
-    "feature1_title": "Choose Your Intensity",
-    "feature1_desc": "Practice casually in Easy Mode or face the strict AI judge in Hard Mode where you must score > 5.5 to pass.",
-    "feature2_title": "Context is King",
-    "feature2_desc": "Given a word and its definition, your task is to write a complete, grammatically correct sentence.",
-    "feature3_title": "Instant AI Critique",
-    "feature3_desc": "Get immediate feedback on grammar and clarity. The AI even suggests a more native alternative to improve your fluency.",
-    "step2_context": "Step 2: Context",
-    "make_sentence": "Make a sentence with:",
-    "create": "Create",
-    "create_def": "to make or bring into existence something new",
-    "sentence": "I am going to create a new word for this situation.",
-    "passed": "Passed",
-    "ai_feedback": "AI Feedback",
-    "score": "Score: 6/10",
-    "suggestion": "Suggestion",
-    "suggestion_text": "The phrase is grammatically correct but sounds a bit unnatural.",
-    "better_way": "Better way to say it",
-    "better_way_text": "\"I'm going to coin a new term for this.\"",
-    "next_round": "Next Round"
-  },
-  "system": {
-    "badge": "Smart System",
-    "title1": "Everything you need to",
-    "title2": "stay focused and improve.",
-    "subtitle": "The intelligent engine that powers your learning journey. Built with cognitive science to optimize your memory retention natively.",
-    "smart_scheduler": "Smart Scheduler",
-    "scheduler_desc": "Automatically identifies which cards you're about to forget and schedules them for review at the perfect moment.",
-    "again": "Again",
-    "hard": "Hard",
-    "good": "Good",
-    "easy": "Easy",
-    "sync_secure": "Sync & Secure",
-    "sync_desc": "Your progress travels with you. Seamlessly sync between your iPhone, iPad, and Web. Always encrypted and safe.",
-    "challenge_mode": "Challenge Mode",
-    "challenge_desc": "Push your limits with intensity settings. Rapid-fire rounds to test your reflex and deep recall abilities.",
-    "difficulty_mode": "Difficulty Mode",
-    "easy_mode": "Easy",
-    "hard_mode": "Hard"
+  "closing": {
+    "title": "YOUR NEXT CARD IS IN WHAT YOU WATCH TODAY.",
+    "titleCalm": "Your next card is in what you watch today.",
+    "subtitle": "Open the free web app, capture your first phrase, and practice out loud.",
+    "cta": "Open Flashcardia",
+    "secondary": "View Concept A",
+    "mascotAlt": "Flashcardia mint card mascot on a sofa"
   },
   "footer": {
-    "get_it_on": "Get it on",
-    "download_on": "Download on the",
-    "product": "Product",
-    "features": "Features",
-    "pricing": "Pricing",
-    "showcase": "Showcase",
-    "changelog": "Changelog",
-    "company": "Company",
-    "about": "About",
-    "careers": "Careers",
-    "blog": "Blog",
-    "contact": "Contact",
-    "legal": "Legal",
     "privacy": "Privacy",
     "terms": "Terms",
-    "cookies": "Cookies",
-    "rights": "© 2025 Flashcardia Inc. All rights reserved.",
-    "privacy_policy": "Privacy Policy",
-    "terms_of_service": "Terms of Service"
+    "delete": "Delete account",
+    "support": "Contact",
+    "top": "Back to top",
+    "audioUnavailable": "Your browser did not provide an English voice. Try Chrome, Safari, or Edge."
+  },
+  "episode": {
+    "first": "From TV",
+    "second": "to real talk.",
+    "lead": "Save phrases from shows, videos, and books. Flashcardia turns them into flashcards you can practice until they come naturally.",
+    "meaning": "work out · solve",
+    "translation": "Can you find the code?",
+    "pause": "Pause animations",
+    "play": "Play animations",
+    "follow": "Scroll to follow the phrase",
+    "keep": "From TV",
+    "phone": "to your deck.",
+    "explanation": "“What did they say?” brings back the dialogue. Save “figure out” on your phone with its meaning and the line you heard.",
+    "source": "Your show",
+    "saved": "Saved to your deck",
+    "turn": "What’s",
+    "recall": "missing?",
+    "choose": "What comes after “This code is hard to…”? Think of the missing words and scroll to crack the safe.",
+    "complete": "Fill in the gap",
+    "correct": "That’s it!",
+    "solved": "It’s open! You’ve seen “figure out” in two different sentences. Both times, it means to solve the code.",
+    "win": "Now say it",
+    "winEnd": "out loud.",
+    "outro": "“This code is hard to figure out.” Record yourself in the app to see which words came through and which ones need more practice.",
+    "repeat": "Pronunciation",
+    "spoken": "This code is hard to solve.",
+    "stops": [
+      "The show",
+      "Your card",
+      "Practice",
+      "Your voice"
+    ],
+    "demo": "Follow a phrase from screen to speech",
+    "summary": "You hear “Can you figure out the code?” on TV. You save “figure out” on your phone with its meaning, “solve”. You practice it in “This code is hard to figure out” and repeat it aloud.",
+    "example": "Example",
+    "retry": "Practice the /d/ at the end of “code”. Listen and try saying it again.",
+    "nextLine": "Next phrase",
+    "tv": "Watch your show",
+    "practiceLine": "Can you figure out the code?",
+    "hint": "Tap to reveal the translation",
+    "hearSlow": "Slower",
+    "write": "Type the missing word",
+    "check": "Check",
+    "right": "Exactly! “Figure out” means to solve the code in this scene.",
+    "wrong": "Listen again. The word starts with “o”.",
+    "reveal": "Show answer",
+    "answer": "The missing word is “out”.",
+    "retryDict": "Try again"
   }
 }

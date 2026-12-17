@@ -1,0 +1,81 @@
+---
+interface Props {
+  name:
+    | 'arrow-right'
+    | 'arrow-up'
+    | 'arrow-up-right'
+    | 'audio'
+    | 'book'
+    | 'camera'
+    | 'check'
+    | 'chevron-down'
+    | 'close'
+    | 'deck'
+    | 'edit'
+    | 'extension'
+    | 'eye'
+    | 'flame'
+    | 'gamepad'
+    | 'globe'
+    | 'home'
+    | 'menu'
+    | 'mic'
+    | 'moon'
+    | 'play'
+    | 'plus'
+    | 'shield'
+    | 'spark'
+    | 'sun'
+    | 'trophy'
+    | 'tv'
+    | 'user'
+    | 'users'
+    | 'youtube';
+  size?: number;
+  class?: string;
+}
+const { name, size = 20, class: className } = Astro.props;
+---
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden="true"
+>
+  {name === 'arrow-right' && (<><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></>)}
+  {name === 'arrow-up' && (<><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></>)}
+  {name === 'arrow-up-right' && (<><path d="M7 17 17 7"/><path d="M9 7h8v8"/></>)}
+  {name === 'audio' && (<><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.5a9.5 9.5 0 0 1 0 13"/></>)}
+  {name === 'book' && (<><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></>)}
+  {name === 'camera' && (<><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3.5"/></>)}
+  {name === 'check' && (<path d="M20 6 9 17l-5-5"/>)}
+  {name === 'chevron-down' && (<path d="m6 9 6 6 6-6"/>)}
+  {name === 'close' && (<><path d="M18 6 6 18"/><path d="m6 6 12 12"/></>)}
+  {name === 'deck' && (<><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></>)}
+  {name === 'edit' && (<><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></>)}
+  {name === 'extension' && (<><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/><path d="m9 9 2 2-2 2"/><path d="M13 13h3"/></>)}
+  {name === 'eye' && (<><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></>)}
+  {name === 'flame' && (<path d="M12 3q1.5 4.2 4.2 6.6A6 6 0 1 1 6 14.5c0-2.7 1.7-4.8 3.2-6.5.2 1.6 1 2.4 1.8 2.8-.2-2.6.2-5.4 1-7.8Z"/>)}
+  {name === 'gamepad' && (<><rect x="2.5" y="7" width="19" height="10" rx="5"/><path d="M7 12h4"/><path d="M9 10v4"/><circle cx="15.5" cy="10.8" r=".7" fill="currentColor"/><circle cx="17.5" cy="13.2" r=".7" fill="currentColor"/></>)}
+  {name === 'globe' && (<><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></>)}
+  {name === 'home' && (<><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></>)}
+  {name === 'menu' && (<><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></>)}
+  {name === 'mic' && (<><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/><path d="M9 21h6"/></>)}
+  {name === 'moon' && (<path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z"/>)}
+  {name === 'play' && (<polygon points="7 5 19 12 7 19 7 5" fill="currentColor" stroke="none"/>)}
+  {name === 'plus' && (<><path d="M12 5v14"/><path d="M5 12h14"/></>)}
+  {name === 'shield' && (<><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.5 7.5 9.8 4.4-1.3 7.5-5.2 7.5-9.8V6L12 3Z"/><path d="m9 12 2 2 4-4"/></>)}
+  {name === 'spark' && (<path d="M12 3 14.2 9.8 21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/>)}
+  {name === 'sun' && (<><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.9 4.9 1.4 1.4"/><path d="m17.7 17.7 1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m4.9 19.1 1.4-1.4"/><path d="m17.7 6.3 1.4-1.4"/></>)}
+  {name === 'trophy' && (<><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a3 3 0 0 0 3 3"/><path d="M17 6h3v2a3 3 0 0 1-3 3"/><path d="M12 14v4"/><path d="M8 20h8"/></>)}
+  {name === 'tv' && (<><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/></>)}
+  {name === 'user' && (<><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></>)}
+  {name === 'users' && (<><circle cx="9" cy="8" r="3.5"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.5A4.5 4.5 0 0 1 21 19"/></>)}
+  {name === 'youtube' && (<><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><polygon points="10 9.2 15.5 12 10 14.8 10 9.2" fill="currentColor" stroke="none"/></>)}
+</svg>

@@ -1,0 +1,13 @@
+---
+interface Props {
+  name: 'capture' | 'speak' | 'watch';
+  alt: string;
+  class?: string;
+}
+const { name, alt, class: className } = Astro.props;
+const base = '/art/scene/' + name;
+---
+<video class={className} aria-label={alt} width="720" height="540" poster={base+'.webp'}
+  data-character={name} muted playsinline preload="none" disablepictureinpicture>
+  <source src={base+'.webm'} type="video/webm; codecs=vp9"/>
+</video>

@@ -1,0 +1,558 @@
+---
+import '@fontsource-variable/bricolage-grotesque/standard.css';
+import '@fontsource-variable/golos-text';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/boss.css';
+import '../styles/episode.css';
+import Episode from './Episode.astro';
+import Character from './Character.astro';
+import type copy from '../i18n/es.json';
+import Icon from './Icon.astro';
+import { BOOK_SAMPLES } from '../data/demoData';
+
+interface Props {
+  t: typeof copy;
+  lang: 'es' | 'en';
+}
+
+const { t, lang } = Astro.props;
+const s = t.story;
+const appUrl = 'https://flashcardia.roiner123.workers.dev/';
+const siteUrl = 'https://flashcardia-web.vercel.app';
+const currentPath = lang === 'es' ? '/es/' : '/';
+const altSessionPath = lang === 'es' ? '/es/sesion/' : '/sesion/';
+
+const firstCard = {
+  word: 'figure out', ipa: '/ˈfɪɡjər aʊt/', sentence: t.episode.practiceLine,
+  meaningEs: 'descifrar · averiguar', meaningEn: 'work out · solve',
+  translationEs: '¿Puedes descifrar el código?',
+  gameOptions: ['take off','hang on','give up','figure out'],
+  challengeInput: 'I need to figure out it.',
+  challengeBetter: 'I need to figure it out.',
+  challengeScore: '8 / 10'
+};
+const firstBook = BOOK_SAMPLES[0]; // The Lost Dog
+const tabIcons = ['home', 'plus', 'mic', 'deck', 'user'] as const;
+
+const storyConfig = {
+  lang,
+  audioUnavailable: t.footer.audioUnavailable,
+  gameRight: s.practice.gameRight,
+  gameWrong: s.practice.gameWrong,
+  srsFlip: s.practice.srsFlip,
+  srsBack: s.practice.srsBack
+};
+
+const srsIntervals =
+  lang === 'es'
+    ? [
+        ['De nuevo', '1 min'],
+        ['Difícil', '12 h'],
+        ['Bien', '2 d'],
+        ['Fácil', '5 d']
+      ]
+    : [
+        ['Again', '1 min'],
+        ['Hard', '12 h'],
+        ['Good', '2 d'],
+        ['Easy', '5 d']
+      ];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <meta name="theme-color" content="#100e1a" />
+    <link rel="canonical" href={siteUrl + currentPath} />
+    <link rel="alternate" hreflang="en" href={siteUrl + '/'} />
+    <link rel="alternate" hreflang="es" href={siteUrl + '/es/'} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={siteUrl + currentPath} />
+    <meta property="og:image" content={siteUrl + '/art/watch-couch.png'} />
+    <script is:inline>
+      try {
+        if (localStorage.getItem('fc-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch {}
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">{t.nav.skip}</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label={t.nav.home}>
+          <img src="/flashcardia.svg" alt="" width="34" height="34" />
+          <span>Flashcardia</span>
+        </a>
+
+        <nav class="nav-links" aria-label={t.nav.menu}>
+          <a href="#capturar">{t.nav.capture}</a>
+          <a href="#libros">{t.nav.books}</a>
+          <a href="#practicar">{t.nav.practice}</a>
+          <a href="#faq">{t.nav.faq}</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switch" role="group" aria-label={t.nav.langLabel}>
+            <a href="/es/" lang="es" hreflang="es" aria-current={lang === 'es' ? 'page' : undefined}>ES</a>
+            <a href="/" lang="en" hreflang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+          </div>
+          <button type="button" class="icon-btn" data-theme-toggle aria-label={t.nav.theme} title={t.nav.theme}>
+            <span class="theme-icon-sun"><Icon name="sun" size={18} /></span>
+            <span class="theme-icon-moon"><Icon name="moon" size={18} /></span>
+          </button>
+          <a class="btn btn-violet btn-sm header-cta" href={appUrl}>
+            <span>{t.nav.open}</span>
+            <Icon name="arrow-up-right" size={15} />
+          </a>
+          <button
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            data-nav-toggle
+            aria-label={t.nav.menu}
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <Icon name="menu" size={19} />
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav" class="mobile-nav" hidden aria-label={t.nav.menu}>
+        <a href="#capturar">{t.nav.capture}</a>
+        <a href="#libros">{t.nav.books}</a>
+        <a href="#practicar">{t.nav.practice}</a>
+        <a href="#faq">{t.nav.faq}</a>
+        <a class="btn btn-mint mobile-nav-cta" href={appUrl}>
+          <span>{t.nav.open}</span>
+          <Icon name="arrow-right" size={17} />
+        </a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <Episode t={t} appUrl={appUrl} />
+
+      <!-- CHAPTER 2: WATCH TV, YOUTUBE & STREAMING -->
+      <section id="capturar" class="chapter chapter-watch" data-story-rise>
+        <div class="wrap spread-grid spread-visual-left">
+          <div class="spread-visual">
+            <div class="cinema-frame">
+              <div class="cinema-top">
+                <span class="live-indicator" aria-hidden="true"></span>
+                <span class="mono-meta tabular" data-watch-live>{s.watch.liveLabel}</span>
+              </div>
+
+              <div class="subtitle-stack">
+                <p class="subtitle-en" data-watch-line>
+                  Can you{' '}
+                  <button type="button" class="subtitle-hit" data-speak={firstCard.sentence}>
+                    {firstCard.word}
+                  </button>{' '}
+                  the code?
+                </p>
+
+                <button
+                  type="button"
+                  class="subtitle-blur"
+                  data-blur-reveal
+                  aria-pressed="false"
+                  title={t.episode.hint}
+                >
+                  <span class="subtitle-es-text" data-watch-es>{firstCard.translationEs}</span>
+                </button>
+                <p class="subtitle-hint">{t.episode.hint}</p>
+              </div>
+
+              <div class="cinema-capture-row">
+                <div class="captured-snippet">
+                  <strong class="captured-word" data-watch-word>{firstCard.word}</strong>
+                  <span class="captured-ipa tabular" data-watch-ipa>{firstCard.ipa}</span>
+                  <span class="captured-meaning" data-watch-meaning>
+                    {lang === 'es' ? firstCard.meaningEs : firstCard.meaningEn}
+                  </span>
+                </div>
+                <button type="button" class="btn btn-mint btn-sm watch-rescue-btn" data-watch-cycle>
+                  <Icon name="audio" size={16} />
+                  <span>{t.episode.nextLine}</span>
+                </button>
+              </div>
+
+              <p class="cinema-stamp">{s.watch.videoStamp}</p>
+            </div>
+
+          </div>
+
+          <div class="spread-copy">
+            <h2 class="display-lg">{s.watch.title}</h2>
+            <p class="chapter-lead">{s.watch.body}</p>
+            <ul class="check-list">
+              {s.watch.points.map((point) => (
+                <li>
+                  <span class="check-mark" aria-hidden="true"><Icon name="check" size={16} /></span>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 3: 20 BOOKS, OWN FILES, PHOTO & AI WORD -->
+      <section id="libros" class="chapter chapter-read" data-story-rise>
+        <div class="wrap spread-grid spread-visual-right">
+          <div class="spread-copy">
+            <h2 class="display-lg">{s.read.title}</h2>
+            <p class="chapter-lead">{s.read.body}</p>
+            <ul class="check-list">
+              {s.read.points.map((point) => (
+                <li>
+                  <span class="check-mark" aria-hidden="true"><Icon name="check" size={16} /></span>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+
+            <Character name="capture" alt={s.read.illustAlt} class="read-art" />
+          </div>
+
+          <div class="spread-visual">
+            <p class="quiet-prompt">{s.read.pickHint}</p>
+
+            <div class="book-row" role="group" aria-label={t.nav.books}>
+              {BOOK_SAMPLES.map((book, idx) => (
+                <button
+                  type="button"
+                  class:list={['book-item', idx === 0 && 'is-active']}
+                  data-book-pick={book.id}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                >
+                  <span class="book-cover-frame">
+                    <img src={book.cover} alt={book.title} width="300" height="420" />
+                  </span>
+                  <span class="book-caption">
+                    <span class="book-name">{book.title}</span>
+                    <span class="book-level tabular">{book.level}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            <div class="reader-sheet">
+              <div class="reader-head">
+                <strong class="reader-book-title" data-book-title>{firstBook.title}</strong>
+                <span class="mono-meta tabular" data-book-meta>
+                  {lang === 'es'
+                    ? `${firstBook.level} · ${firstBook.chapters} capítulos`
+                    : `${firstBook.level} · ${firstBook.chapters} chapters`}
+                </span>
+              </div>
+
+              <p class="reader-excerpt">
+                <span data-book-before>{firstBook.excerptBefore}</span><button
+                  type="button"
+                  class="subtitle-hit"
+                  data-book-word
+                  data-speak={`${firstBook.excerptBefore}${firstBook.excerptWord}${firstBook.excerptAfter}`}
+                >{firstBook.excerptWord}</button><span data-book-after>{firstBook.excerptAfter}</span>
+              </p>
+
+              <div class="reader-gloss">
+                <strong data-book-gloss-word>{firstBook.excerptWord}</strong>
+                <span class="tabular reader-ipa" data-book-gloss-ipa>{firstBook.wordIpa}</span>
+                <span class="reader-meaning" data-book-gloss-meaning>
+                  {lang === 'es' ? firstBook.wordMeaningEs : firstBook.wordMeaningEn}
+                </span>
+              </div>
+            </div>
+
+            <div class="extra-captures">
+              <div class="extra-capture-col">
+                <div class="extra-head">
+                  <Icon name="camera" size={17} class="accent-icon" />
+                  <strong>{s.read.photoLabel}</strong>
+                </div>
+                <p class="extra-sample">
+                  “One iced coffee <mark class="sample-mark">to go</mark>” → <span>{lang === 'es' ? 'para llevar' : 'take away'}</span>
+                </p>
+                <p class="extra-note">{s.read.photoNote}</p>
+              </div>
+
+              <div class="extra-capture-col">
+                <div class="extra-head">
+                  <Icon name="spark" size={17} class="accent-icon" />
+                  <strong>{s.read.aiWordLabel}</strong>
+                </div>
+                <p class="extra-sample">
+                  <mark class="sample-mark">put off</mark> <span class="tabular">/pʊt ɒf/</span> → <span>{lang === 'es' ? 'aplazar · posponer' : 'postpone · delay'}</span>
+                </p>
+                <p class="extra-note">{s.read.aiWordNote}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 4: ALL 5 PRACTICE MODES OPEN ON SCROLL -->
+      <section id="practicar" class="chapter chapter-practice" data-story-rise>
+        <div class="wrap">
+          <div class="chapter-header">
+            <h2 class="display-lg">{s.practice.title}</h2>
+            <p class="chapter-lead">{s.practice.subtitle}</p>
+          </div>
+
+          <!-- Tier 1: Pronunciation + Dictation asymmetric spotlight -->
+          <div class="practice-spotlights">
+            <article class="spotlight-panel spotlight-pron">
+              <div class="pron-content">
+                <h3 class="mode-title">{s.practice.pronTitle}</h3>
+                <p class="mode-body">{s.practice.pronBody}</p>
+
+                <div class="pron-readout">
+                  <div class="pron-line" lang="en">
+                    <span class="word-ok">Can you figure out the</span>
+                    <span class="word-retry">code?</span>
+                  </div>
+                  <span class="score-pill tabular">{t.episode.example}</span>
+                </div>
+
+                <p class="pron-tip">{s.practice.pronTip}</p>
+
+                <button
+                  type="button"
+                  class="quiet-audio-btn"
+                  data-speak={firstCard.sentence}
+                >
+                  <Icon name="audio" size={16} />
+                  <span>{s.practice.pronListen}</span>
+                </button>
+                <button type="button" class="quiet-audio-btn" data-speak={firstCard.sentence} data-rate="0.72">
+                  {t.episode.hearSlow}
+                </button>
+              </div>
+
+              <Character name="speak" alt={s.practice.pronAlt} class="pron-art" />
+            </article>
+
+            <article class="spotlight-panel spotlight-dict">
+              <h3 class="mode-title">{s.practice.dictTitle}</h3>
+              <p class="mode-body">{s.practice.dictBody}</p>
+
+              <form class="dictation" data-dictation data-right={t.episode.right} data-wrong={t.episode.wrong} data-solution={t.episode.answer}>
+                <div class="dict-actions">
+                  <button type="button" class="quiet-audio-btn" data-speak={firstCard.sentence}>
+                    <Icon name="audio" size={16} />{s.practice.pronListen}
+                  </button>
+                  <button type="button" class="quiet-audio-btn" data-rate="0.72" data-speak={firstCard.sentence}>
+                    {t.episode.hearSlow}
+                  </button>
+                </div>
+                <label for="missing">{t.episode.write}</label>
+                <div class="dict-sentence" lang="en">
+                  Can you figure
+                  <input id="missing" required autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20" aria-describedby="dict-status" />
+                  the code?
+                </div>
+                <div class="dict-actions">
+                  <button type="submit" class="btn btn-mint btn-sm">{t.episode.check}</button>
+                  <button type="button" class="quiet-audio-btn" data-reveal>{t.episode.reveal}</button>
+                  <button type="reset" class="quiet-audio-btn" hidden>{t.episode.retryDict}</button>
+                </div>
+                <p id="dict-status" role="status"></p>
+              </form>
+            </article>
+          </div>
+
+          <!-- Tier 2: 3 Open Hairline-Separated Modes (Games · SRS · AI Challenge) -->
+          <div class="practice-trio">
+            <article class="trio-col">
+              <h3 class="mode-title">{s.practice.gameTitle}</h3>
+              <p class="mode-body">{s.practice.gameBody}</p>
+
+              <div class="mini-game">
+                <p class="game-sentence">
+                  Let’s{' '}
+                  <span class="blank-slot" data-game-blank data-answer="figure out">_____</span>{' '}
+                  what happened.
+                </p>
+                <div class="game-choices" role="group" aria-label={s.practice.gamePrompt}>
+                  {firstCard.gameOptions.map((opt) => (
+                    <button type="button" class="choice-chip" data-game-choice={opt}>
+                      {opt}
+                    </button>
+                  ))}
+                </div>
+                <p class="game-feedback" data-game-feedback aria-live="polite">{s.practice.gamePrompt}</p>
+              </div>
+            </article>
+
+            <article class="trio-col">
+              <h3 class="mode-title">{s.practice.srsTitle}</h3>
+              <p class="mode-body">{s.practice.srsBody}</p>
+
+              <button type="button" class="srs-card" data-srs-flip aria-pressed="false">
+                <span class="srs-face srs-front">
+                  <strong class="srs-word">{firstCard.word}</strong>
+                  <span class="srs-ipa tabular">{firstCard.ipa}</span>
+                </span>
+                <span class="srs-face srs-back">
+                  <strong class="srs-meaning">{lang === 'es' ? firstCard.meaningEs : firstCard.meaningEn}</strong>
+                  <span class="srs-quote">“{firstCard.sentence}”</span>
+                  <span class="srs-source tabular">
+                    {t.episode.tv}
+                  </span>
+                </span>
+                <span class="srs-cue" data-srs-hint>{s.practice.srsFlip}</span>
+              </button>
+
+              <p class="srs-intervals tabular">
+                {srsIntervals.map(([label, time], i) => (
+                  <>
+                    <span>{label} <em>{time}</em></span>
+                    {i < srsIntervals.length - 1 && <span class="stream-sep" aria-hidden="true">·</span>}
+                  </>
+                ))}
+              </p>
+            </article>
+
+            <article class="trio-col">
+              <h3 class="mode-title">{s.practice.chalTitle}</h3>
+              <p class="mode-body">{s.practice.chalBody}</p>
+
+              <div class="chal-compare">
+                <div class="chal-block">
+                  <span class="chal-label">{s.practice.chalYours}</span>
+                  <p class="chal-quote">“{firstCard.challengeInput}”</p>
+                </div>
+
+                <div class="chal-score-row">
+                  <span class="chal-score tabular">{t.episode.example} · {firstCard.challengeScore}</span>
+                  <span class="chal-arrow" aria-hidden="true">→</span>
+                  <span class="chal-label">{s.practice.chalBetter}</span>
+                </div>
+
+                <p class="chal-better">“{firstCard.challengeBetter}”</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 5: 5-TAB LOOP + COMMUNITY & PRIVACY + FAQ -->
+      <section id="flujo" class="chapter chapter-rhythm" data-story-rise>
+        <div class="wrap">
+          <div class="chapter-header">
+            <h2 class="display-lg">{s.rhythm.title}</h2>
+            <p class="chapter-lead">{s.rhythm.subtitle}</p>
+          </div>
+
+          <ol class="tabs-ledger">
+            {s.rhythm.tabs.map(([name, desc], idx) => (
+              <li class="tab-ledger-item">
+                <div class="tab-ledger-top">
+                  <span class="tab-num tabular">0{idx + 1}</span>
+                  <Icon name={tabIcons[idx]} size={18} class="accent-icon" />
+                </div>
+                <strong class="tab-name">{name}</strong>
+                <p class="tab-desc">{desc}</p>
+              </li>
+            ))}
+          </ol>
+
+          <div class="trust-split">
+            <div class="trust-col">
+              <div class="trust-head">
+                <Icon name="users" size={20} class="accent-icon" />
+                <h3>{s.rhythm.trustCommunityTitle}</h3>
+              </div>
+              <p>{s.rhythm.trustCommunityBody}</p>
+            </div>
+
+            <div class="trust-col">
+              <div class="trust-head">
+                <Icon name="shield" size={20} class="accent-icon" />
+                <h3>{s.rhythm.trustPrivacyTitle}</h3>
+              </div>
+              <p>{s.rhythm.trustPrivacyBody}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="chapter chapter-faq" data-story-rise>
+        <div class="wrap faq-layout">
+          <h2 class="display-md">{s.faq.title}</h2>
+          <div class="faq-list">
+            {s.faq.items.map(([q, a]) => (
+              <details class="faq-item">
+                <summary>
+                  <span>{q}</span>
+                  <Icon name="chevron-down" size={18} class="faq-chevron" />
+                </summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 6: CLOSING INK BAND -->
+      <section class="closing-band">
+        <div class="wrap closing-grid">
+          <div class="closing-copy">
+            <h2 class="display-xl closing-title">{s.closing.title}</h2>
+            <p class="closing-lead">{s.closing.subtitle}</p>
+            <a class="btn btn-mint btn-lg" href={appUrl}>
+              <span>{s.closing.cta}</span>
+              <Icon name="arrow-right" size={19} />
+            </a>
+          </div>
+
+          <img
+            class="closing-mascot"
+            src="/art/mascot-couch.png"
+            alt={s.closing.mascotAlt}
+            width="760"
+            height="760"
+          />
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="footer-brand">
+          <img src="/flashcardia.svg" alt="" width="28" height="28" />
+          <span>Flashcardia</span>
+        </div>
+
+        <nav class="footer-links" aria-label={lang === 'es' ? 'Enlaces legales y ayuda' : 'Legal and support links'}>
+          <a href={`/privacy.html?lang=${lang}`}>{t.footer.privacy}</a>
+          <a href={`/terms.html?lang=${lang}`}>{t.footer.terms}</a>
+          <a href={`/delete-account.html?lang=${lang}`}>{t.footer.delete}</a>
+          <a href="mailto:team.flashcardia@gmail.com">{t.footer.support}</a>
+          <a href={altSessionPath} class="footer-alt-link">{s.closing.altLink}</a>
+        </nav>
+
+        <a class="back-top" href="#top">
+          <Icon name="arrow-up" size={15} />
+          <span>{t.footer.top}</span>
+        </a>
+      </div>
+    </footer>
+
+    <script id="story-config" type="application/json" set:html={JSON.stringify(storyConfig)}></script>
+    <script>
+      import '../scripts/landingStory';
+    </script>
+  </body>
+</html>
