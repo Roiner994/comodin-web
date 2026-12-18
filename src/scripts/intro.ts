@@ -1,5 +1,5 @@
 // Intro de la página: la mascota asoma detrás del nombre, saluda, se agacha y el logo vuela a la cabecera
-// mientras aparece la landing. Corre una vez por visita; cualquier toque, tecla o scroll la salta.
+// mientras aparece la landing. Corre en cada carga; cualquier toque, tecla o scroll la salta.
 const WAVE_END = 1.45;
 const ua = navigator.userAgent;
 const webkit = /AppleWebKit/.test(ua) && !/(Chrome|Chromium|Edg|OPR|Android)\//.test(ua);

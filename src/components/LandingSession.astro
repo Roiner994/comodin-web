@@ -45,7 +45,7 @@ const demoCopyPayload = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{t.meta.sessionTitle}</title>
     <meta name="description" content={t.meta.description} />
-    <meta name="theme-color" content="#100e17" />
+    <meta name="theme-color" content="#f6f5f8" />
     <link rel="canonical" href={siteUrl + currentPath} />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -53,10 +53,15 @@ const demoCopyPayload = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script is:inline>
       try {
-        if (localStorage.getItem('fc-theme') === 'light') {
+        // Tema claro por defecto; el oscuro solo si la persona lo eligió.
+        if (localStorage.getItem('fc-theme') !== 'dark') {
           document.documentElement.dataset.theme = 'light';
+        } else {
+          document.querySelector('meta[name="theme-color"]').content = '#100e17';
         }
-      } catch {}
+      } catch {
+        document.documentElement.dataset.theme = 'light';
+      }
     </script>
   </head>
   <body id="top">

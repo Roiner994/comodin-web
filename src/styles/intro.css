@@ -1,5 +1,5 @@
 /* Intro: la mascota asoma detrás del nombre, saluda y el logo vuela a su lugar en la cabecera.
-   Solo existe mientras <html> lleva .intro-on (lo pone un script en el <head>, una vez por visita). */
+   Solo existe mientras <html> lleva .intro-on (lo pone un script en el <head>, en cada carga). */
 .intro {
   display: none;
 }

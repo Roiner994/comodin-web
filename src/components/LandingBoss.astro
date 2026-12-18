@@ -47,7 +47,7 @@ const storyConfig = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{t.meta.title}</title>
     <meta name="description" content={t.meta.description} />
-    <meta name="theme-color" content="#100e1a" />
+    <meta name="theme-color" content="#f6f5f8" />
     <link rel="canonical" href={siteUrl + currentPath} />
     <link rel="alternate" hreflang="en" href={siteUrl + '/'} />
     <link rel="alternate" hreflang="es" href={siteUrl + '/es/'} />
@@ -62,18 +62,22 @@ const storyConfig = {
     <meta property="og:image" content={siteUrl + '/art/watch-couch.png'} />
     <script is:inline>
       try {
-        if (localStorage.getItem('fc-theme') === 'light') {
+        // Tema claro por defecto; el oscuro solo si la persona lo eligió.
+        if (localStorage.getItem('fc-theme') !== 'dark') {
           document.documentElement.dataset.theme = 'light';
+        } else {
+          document.querySelector('meta[name="theme-color"]').content = '#100e1a';
         }
-      } catch {}
-      // La intro sale una vez por visita, y nunca con movimiento reducido ni al llegar a una sección concreta.
+      } catch {
+        document.documentElement.dataset.theme = 'light';
+      }
+      // La intro sale en cada carga, salvo con movimiento reducido o al llegar a una sección concreta.
       try {
         var forced = location.search.indexOf('intro=1') > -1;
         var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (forced || (!sessionStorage.getItem('fc-intro') && !location.hash && !calm)) {
+        if (forced || (!location.hash && !calm)) {
           document.documentElement.classList.add('intro-on');
           document.documentElement.setAttribute('data-intro-hold', '');
-          sessionStorage.setItem('fc-intro', '1');
         }
       } catch {}
     </script>
