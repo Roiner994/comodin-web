@@ -86,19 +86,15 @@ const storyConfig = {
     <div class="intro" aria-hidden="true">
       <div class="intro-bg"></div>
       <div class="intro-stack">
-        <div class="intro-peek">
-          <video
-            class="intro-mascot"
-            width="832"
-            height="504"
-            poster="/art/reto/mascot.webp"
-            muted
-            playsinline
-            preload="none"
-            disablepictureinpicture
-            data-webm="/art/reto/mascot.webm"
-            data-mov="/art/reto/mascot.mov"></video>
+        <div class="intro-buddy" data-pose="saludo-2">
+          {
+            ['saludo-1', 'saludo-2', 'saludo-3', 'agachada', 'salto'].map((pose) => (
+              <img class={`pose pose-${pose}`} src={`/art/intro/${pose}.webp`} alt="" width="900" height="960" />
+            ))
+          }
         </div>
+      </div>
+    </div>
       </div>
     </div>
     <a class="skip-link" href="#main">{t.nav.skip}</a>

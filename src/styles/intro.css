@@ -1,4 +1,5 @@
-/* Intro: la mascota asoma detrás del nombre, saluda y el logo vuela a su lugar en la cabecera.
+/* Intro: la mascota aparece de cuerpo entero junto al nombre, saluda con la mano, se agacha y salta con un giro;
+   cuando queda de canto pasa a ser el logo, que cae a su sitio y vuela a la cabecera.
    Solo existe mientras <html> lleva .intro-on (lo pone un script en el <head>, en cada carga). */
 .intro {
   display: none;
@@ -11,7 +12,7 @@ html.intro-on .intro {
   z-index: 1000;
   overflow: hidden;
   /* Si el script no llega a correr, la intro se quita sola. */
-  animation: intro-failsafe 0.01s linear 6s forwards;
+  animation: intro-failsafe 0.01s linear 7s forwards;
 }
 
 @keyframes intro-failsafe {
@@ -30,32 +31,43 @@ html.intro-on .intro {
   position: absolute;
   left: 0;
   top: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   width: max-content;
   transform-origin: 0 0;
   opacity: 0;
   will-change: transform;
 }
 
-.intro-peek {
-  overflow: hidden;
-  margin-bottom: 1px;
+/* La mascota de cuerpo entero, pose a pose: los dibujos van apilados y solo se ve el de la pose actual. */
+.intro-buddy {
+  position: absolute;
+  left: 0;
+  top: 0;
+  aspect-ratio: 900 / 960;
+  transform-origin: 50% 96.9%;
+  transform: scale(0);
+  will-change: transform;
 }
 
-.intro-mascot {
-  display: block;
+.intro-buddy .pose {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  aspect-ratio: 832 / 504;
-  transform: translateY(104%);
-  transition: transform 0.26s cubic-bezier(0.5, 0, 0.9, 0.4);
+  height: 100%;
+  opacity: 0;
 }
 
-.intro.is-up .intro-mascot {
-  transform: none;
-  transition: transform 0.44s cubic-bezier(0.2, 1.35, 0.4, 1);
+.intro-buddy[data-pose='saludo-1'] .pose-saludo-1,
+.intro-buddy[data-pose='saludo-2'] .pose-saludo-2,
+.intro-buddy[data-pose='saludo-3'] .pose-saludo-3,
+.intro-buddy[data-pose='agachada'] .pose-agachada,
+.intro-buddy[data-pose='salto'] .pose-salto {
+  opacity: 1;
+}
+
+/* En tema oscuro, un filete claro para que brazos y piernas no se pierdan contra el fondo. */
+:root:not([data-theme='light']) .intro-buddy .pose {
+  filter: drop-shadow(1px 0 0 #e9e3fb) drop-shadow(-1px 0 0 #e9e3fb) drop-shadow(0 1px 0 #e9e3fb)
+    drop-shadow(0 -1px 0 #e9e3fb);
 }
 
 .intro-lockup {
@@ -63,12 +75,15 @@ html.intro-on .intro {
 }
 
 .intro-lockup img {
-  transform: scale(0);
-  transition: transform 0.36s cubic-bezier(0.2, 1.6, 0.4, 1);
+  opacity: 0;
 }
 
 .intro.is-marked .intro-lockup img {
-  transform: none;
+  opacity: 1;
+}
+
+.intro.is-marked .intro-buddy {
+  visibility: hidden;
 }
 
 /* Mientras dura, el logo de la cabecera espera a que llegue el que viene volando. */
