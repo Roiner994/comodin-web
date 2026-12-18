@@ -17,7 +17,8 @@
     "theme": "Cambiar tema claro u oscuro",
     "langLabel": "Cambiar idioma",
     "compareA": "Propuesta A · Impacto",
-    "compareB": "Propuesta B · Sesión"
+    "compareB": "Propuesta B · Sesión",
+    "challenge": "Reto con IA"
   },
   "story": {
     "hero": {
@@ -51,8 +52,8 @@
       "illustAlt": "Un lector guarda expresiones de un libro, la tele y su computadora."
     },
     "practice": {
-      "title": "Del subtítulo a tu voz.",
-      "subtitle": "Vuelve a usar «figure out» en cinco formas de práctica.",
+      "title": "Que no se te olvide.",
+      "subtitle": "Vuelve a usar «figure out» en juegos cortos, repaso y retos.",
       "pronTitle": "Pronunciación en voz alta",
       "pronBody": "Escucha la frase y repítela. En la app verás qué palabras se entendieron y cómo mejorar.",
       "pronListen": "Escuchar frase",
@@ -76,7 +77,6 @@
     },
     "rhythm": {
       "title": "¿Tienes cinco minutos?",
-      "subtitle": "Abre Hoy para ver qué palabras te toca repasar o sigue con el capítulo que dejaste a medias.",
       "tabs": [
         [
           "Hoy",
@@ -102,7 +102,60 @@
       "trustCommunityTitle": "Comunidad con control real",
       "trustCommunityBody": "Importa mazos y libros públicos o comparte los tuyos. Incluye reporte de contenido y bloqueo de usuarios.",
       "trustPrivacyTitle": "Privacidad sin letra pequeña",
-      "trustPrivacyBody": "Sin anuncios ni venta de datos. Los .srt se quedan en tu dispositivo, el audio y las fotos no se guardan, y puedes eliminar tu cuenta desde Perfil."
+      "trustPrivacyBody": "Sin anuncios ni venta de datos. Los .srt se quedan en tu dispositivo, el audio y las fotos no se guardan, y puedes eliminar tu cuenta desde Perfil.",
+      "titleEnd": "Con eso alcanza.",
+      "lead": "Abre Hoy. La app ya sabe qué palabras te toca repasar y dónde dejaste tu lectura.",
+      "steps": [
+        {
+          "time": "0:00",
+          "name": "Abres Hoy",
+          "text": "Ves tu racha y cuántas tarjetas te tocan, de todos tus mazos."
+        },
+        {
+          "time": "0:30",
+          "name": "Repasas solo lo que toca",
+          "text": "Las palabras que estás por olvidar. Las que ya dominas, hoy no salen."
+        },
+        {
+          "time": "3:30",
+          "name": "Sigues donde quedaste",
+          "text": "Tu capítulo o tu serie te esperan en la misma pantalla."
+        },
+        {
+          "time": "5:00",
+          "name": "Sumas un día de racha",
+          "text": "Y si un día no puedes, un escudo la cuida."
+        }
+      ],
+      "phone": {
+        "due": "Para hoy",
+        "dueUnit": "tarjetas",
+        "clear": "Al día",
+        "learned": "Aprendidas",
+        "learnedUnit": "palabras",
+        "again": "Otra vez",
+        "knew": "La sabía",
+        "resume": "Seguir leyendo",
+        "resumeItem": "The Night Train · cap. 3",
+        "streakTitle": "¡Racha extendida!",
+        "streakDays": "días seguidos",
+        "cards": [
+          [
+            "figure out",
+            "descifrar"
+          ],
+          [
+            "run into",
+            "toparse con"
+          ],
+          [
+            "turn out",
+            "resultar"
+          ]
+        ],
+        "of": "de 5:00"
+      },
+      "stepLabel": "Ver este momento: {name}"
     },
     "faq": {
       "title": "Preguntas frecuentes",
@@ -131,6 +184,83 @@
       "cta": "Abrir Flashcardia",
       "mascotAlt": "Mascota tarjeta menta de Flashcardia viendo una serie en el sofá con palomitas",
       "altLink": "Ver versión alternativa (Tablero de Sesión)"
+    },
+    "capture": {
+      "title": "Todo lo que te cruzas,",
+      "titleEnd": "a tu teléfono.",
+      "lead": "Una serie, un libro, un cartel o una palabra que se te ocurrió. Lo que guardas se vuelve una tarjeta con su frase, su sonido y su significado.",
+      "ways": [
+        {
+          "name": "Series y YouTube",
+          "text": "Acerca el teléfono a la tele y toca «¿Qué dijo?»."
+        },
+        {
+          "name": "Libros",
+          "text": "Toca la palabra que te frenó mientras lees."
+        },
+        {
+          "name": "Foto",
+          "text": "Un menú, un cartel o una página. La foto no se guarda."
+        },
+        {
+          "name": "Palabra con IA",
+          "text": "Escribes una palabra y crea la ficha al instante."
+        }
+      ],
+      "countOne": "1 tarjeta nueva en tu mazo",
+      "countMany": "{n} tarjetas nuevas en tu mazo"
+    },
+    "voice": {
+      "lead": "La tarjeta que guardaste vuelve como una frase para decir. En la app te grabas y ves qué palabras se entendieron y cuáles conviene repetir."
+    },
+    "challenge": {
+      "title": "Ahora úsala tú.",
+      "titleEnd": "La IA te corrige.",
+      "lead": "Escribe una frase tuya con la palabra que guardaste. La IA le pone nota del 1 al 10, te dice qué cambiar y te muestra una mejor forma de decirlo.",
+      "facts": [
+        {
+          "name": "Con tus tarjetas",
+          "text": "Cada reto sale de tu mazo, no de una lista genérica."
+        },
+        {
+          "name": "Fácil o difícil",
+          "text": "En difícil necesitas más de 5,5 para pasar a la siguiente."
+        }
+      ],
+      "prompt": "Haz una frase con:",
+      "send": "Enviar",
+      "score": "Puntuación",
+      "better": "Mejor forma de decirlo",
+      "perfect": "Así lo diría un nativo",
+      "pick": "Otra frase",
+      "pickLabel": "Ver la frase de ejemplo {n}",
+      "examples": [
+        {
+          "input": "I need to figure out it.",
+          "better": "I need to figure it out.",
+          "score": 8,
+          "feedback": "Con un pronombre, «figure out» se separa: figure it out.",
+          "say": "¡Casi! Mira el orden."
+        },
+        {
+          "input": "I can't figure out why is he angry.",
+          "better": "I can't figure out why he is angry.",
+          "score": 7,
+          "feedback": "Después de «why» va el orden normal: he is.",
+          "say": "¡Bien usada! Solo un detalle."
+        },
+        {
+          "input": "We finally figured out the password.",
+          "better": "We finally figured out the password.",
+          "score": 10,
+          "feedback": "Suena natural y no hay nada que cambiar.",
+          "say": "¡Perfecta!"
+        }
+      ],
+      "say": {
+        "type": "Escribe una frase con esta palabra.",
+        "check": "Déjame revisarla…"
+      }
     }
   },
   "heroSession": {
@@ -426,7 +556,7 @@
       "Tu voz"
     ],
     "demo": "El viaje de una frase",
-    "summary": "En la tele suena «Can you figure out the code?». Guardas «figure out» en tu teléfono con su significado, «descifrar». La practicas en «This code is hard to figure out» y la repites en voz alta.",
+    "summary": "En la tele suena «Can you figure out the code?». Guardas «figure out» en tu teléfono con su significado, «descifrar», junto a lo que capturas de libros, fotos y videos. Después la repites en voz alta.",
     "example": "Ejemplo",
     "retry": "Si te cuesta «code», escucha cómo termina en /d/ y vuelve a decirla.",
     "nextLine": "Otra frase",
@@ -440,6 +570,10 @@
     "wrong": "Escucha otra vez. La palabra empieza por «o».",
     "reveal": "Ver solución",
     "answer": "La palabra que falta es «out».",
-    "retryDict": "Repetir dictado"
+    "retryDict": "Repetir dictado",
+    "ipa": "/ˈfɪɡjər aʊt/",
+    "replay": "Repetir la escena",
+    "yourCard": "Tu tarjeta",
+    "stamp": "00:12:41"
   }
 }

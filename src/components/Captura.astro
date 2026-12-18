@@ -1,0 +1,38 @@
+---
+// Sección 2: la carta de la tele cae en el teléfono del lector y el clip muestra cómo llegan las demás.
+import Icon from './Icon.astro';
+import Character from './Character.astro';
+import type copy from '../i18n/es.json';
+
+interface Props { t: typeof copy }
+const { t } = Astro.props;
+const k = t.story.capture;
+const icons = ['tv', 'book', 'camera', 'spark'] as const;
+---
+<section id="capturar" class="chapter captura">
+  <div class="wrap captura-grid">
+    <div class="captura-head">
+      <h2 class="display-lg">{k.title}<br/><span class="display-accent">{k.titleEnd}</span></h2>
+      <p class="chapter-lead">{k.lead}</p>
+    </div>
+
+    <div class="captura-stage">
+      <Character name="capture" alt={t.story.read.illustAlt} class="captura-art" manual />
+      <p class="captura-count" data-one={k.countOne} data-many={k.countMany}>
+        <Icon name="deck" size={17}/><span>{k.countMany.replace('{n}', '4')}</span>
+      </p>
+    </div>
+
+    <ul class="ways">
+      {k.ways.map((way, i) => (
+        <li>
+          <span class="way-icon" aria-hidden="true"><Icon name={icons[i]} size={19}/></span>
+          <div>
+            <strong>{way.name}</strong>
+            <p>{way.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

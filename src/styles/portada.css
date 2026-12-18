@@ -1,0 +1,672 @@
+/* La historia de la página: una escena que corre una vez y una carta que viaja con el scroll
+   de la tele al teléfono y de ahí a la voz. */
+.portada {
+  --nav: 80px;
+  --card: #a3edd6;
+  --card-ink: #1a0b3b;
+  --paper: #fcf9ff;
+  --floor: #1c1533;
+  background: var(--bg);
+  scroll-margin-top: 78px;
+}
+:root[data-theme='light'] .portada {
+  --floor: #e6e0f5;
+}
+.captura,
+.voz,
+.reto,
+.vcard {
+  --card: #a3edd6;
+  --card-ink: #1a0b3b;
+  --paper: #fcf9ff;
+}
+
+/* Una pantalla fija más 120svh de recorrido. Sin JS, o con movimiento reducido, es una sección normal. */
+.portada.scroll-story {
+  height: calc(220svh - var(--nav));
+}
+.portada-screen {
+  position: sticky;
+  top: var(--nav);
+  overflow: clip;
+  --dim: 0;
+}
+.portada-grid {
+  min-height: calc(100svh - var(--nav));
+  display: grid;
+  grid-template-columns: 44% 56%;
+  align-items: center;
+}
+.scroll-story .portada-grid {
+  height: calc(100svh - var(--nav));
+}
+.portada-script {
+  display: grid;
+  position: relative;
+  z-index: 2;
+  grid-template-columns: minmax(0, 1fr);
+}
+.pbeat {
+  grid-area: 1/1;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.22s ease,
+    transform 0.4s var(--ease-out),
+    visibility 0s 0.22s;
+}
+.portada[data-beat='0'] .pbeat[data-beat='0'],
+.portada[data-beat='1'] .pbeat[data-beat='1'] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.12s, 0.12s, 0s;
+}
+.portada .headline {
+  font: 800 min(6.5vw, 11.5svh, 6.2rem)/0.98 var(--font-display);
+  letter-spacing: -0.014em;
+  margin: 0;
+  font-variation-settings:
+    'opsz' 36,
+    'wdth' 98;
+}
+:lang(en) .portada .headline {
+  font-size: min(5.8vw, 11svh, 5.45rem);
+}
+.headline em {
+  position: relative;
+  font-style: normal;
+  color: var(--mint-text);
+  white-space: nowrap;
+}
+.headline svg {
+  position: absolute;
+  width: 89%;
+  left: 8%;
+  bottom: -0.12em;
+  height: 0.18em;
+  transform: rotate(-1.5deg);
+}
+.portada .lede {
+  max-width: min(23em, 94%);
+  font-size: clamp(1.03rem, 1.43vw, 1.22rem);
+  line-height: 1.53;
+  margin: 2em 0 0;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.portada-hint {
+  grid-area: 2/1;
+  justify-self: start;
+  margin-top: clamp(12px, 3svh, 34px);
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 48px;
+  font-weight: 600;
+  color: var(--mint-text);
+}
+.portada:not(.scroll-story) .portada-hint {
+  display: none;
+}
+.portada-hint svg {
+  animation: portada-guide 2s ease-in-out 3;
+}
+@keyframes portada-guide {
+  0%,
+  55%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(5px);
+  }
+}
+
+/* ---------- la escena ---------- */
+.portada-set {
+  width: min(100%, 78svh);
+  justify-self: center;
+  position: relative;
+}
+.scene {
+  position: relative;
+  aspect-ratio: 4/3;
+  opacity: calc(1 - 0.74 * var(--dim));
+  transform: scale(calc(1 - 0.05 * var(--dim)));
+  transform-origin: 50% 70%;
+}
+.floor {
+  position: absolute;
+  left: 2%;
+  right: 4%;
+  bottom: 1.5%;
+  height: 10%;
+  border-radius: 50%;
+  background: var(--floor);
+}
+.scene .clip,
+.scene .still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  visibility: hidden;
+}
+/* Sin JS se ve el dibujo con la carta ya en la mano. */
+.portada:not([data-mode]) .still-hold,
+.portada[data-mode='still'][data-clip='in'] .still-hold,
+.portada[data-mode='still'][data-clip='out'] .still-end,
+.portada[data-mode='video'][data-clip='in'] .clip-in,
+.portada[data-mode='video'][data-clip='out']:not(.out-playing) .clip-in,
+.portada[data-mode='video'][data-clip='out'].out-playing .clip-out {
+  visibility: visible;
+}
+.portada[data-mode='pending'] .scene {
+  opacity: 0;
+}
+.portada[data-mode='video'] .scene,
+.portada[data-mode='still'] .scene {
+  transition: opacity 0.3s ease;
+}
+.scroll-story[data-clip='out'] .scene {
+  transition: none;
+}
+
+.tv-line {
+  width: fit-content;
+  max-width: 100%;
+  margin: -1.5% auto 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px 8px 11px;
+  border-radius: 19px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  font: 600 clamp(16px, 2.1vw, 23px)/1.3 var(--font-body);
+  letter-spacing: -0.02em;
+  color: var(--text);
+  opacity: calc(1 - 2.2 * var(--dim));
+}
+.tv-line b {
+  border-radius: 6px;
+  padding: 0 3px;
+  margin: 0 -3px;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+.portada.is-heard .tv-line b {
+  background: var(--card);
+  color: var(--card-ink);
+}
+.hear,
+.replay {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  background: var(--raised);
+  color: var(--mint-text);
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+.hear.is-speaking {
+  background: var(--mint);
+  color: var(--mint-ink);
+}
+.replay {
+  background: none;
+  color: var(--muted);
+  visibility: hidden;
+}
+.portada.is-held[data-clip='in'][data-mode='video'] .replay {
+  visibility: visible;
+}
+@media (hover: hover) and (pointer: fine) {
+  .replay:hover {
+    color: var(--text);
+    background: var(--raised);
+  }
+}
+
+/* ---------- la carta ---------- */
+.fc {
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.86;
+  --fc-bg: var(--card);
+  --fc-ink: var(--card-ink);
+  --fc-line: var(--card-ink);
+}
+.fc::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 8cqw;
+  background: var(--fc-bg);
+  border: max(2px, 1.7cqw) solid var(--fc-line);
+}
+.fc-word {
+  position: relative;
+  font: 800 13.5cqw/1 var(--font-display);
+  letter-spacing: -0.01em;
+  color: var(--fc-ink);
+  white-space: nowrap;
+}
+
+.vcard {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 30;
+  width: var(--cw, 420px);
+  aspect-ratio: 1.86;
+  perspective: 1400px;
+  pointer-events: none;
+  visibility: hidden;
+  will-change: transform;
+}
+.vcard.is-on {
+  visibility: visible;
+}
+.vcard-flip {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.vface {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.vfront {
+  aspect-ratio: auto;
+}
+.vback {
+  container-type: inline-size;
+  transform: rotateY(180deg);
+  color: var(--card-ink);
+}
+.vback::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 8cqw;
+  background: var(--paper);
+  border: max(2px, 1.1cqw) solid var(--card-ink);
+}
+.vback > p {
+  position: relative;
+  margin: 0;
+  padding-inline: 6.5cqw;
+}
+.vback-top {
+  padding-top: 5.6cqw;
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  font: 600 2.9cqw/1.2 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5b4a86;
+}
+.vback-top svg,
+.vback-saved svg {
+  width: 3.6cqw;
+  height: 3.6cqw;
+}
+.vback-word {
+  margin-top: 2.2cqw !important;
+  font: 800 10.4cqw/1.05 var(--font-display);
+  letter-spacing: -0.015em;
+}
+.vback-word span {
+  font: 500 3.5cqw/1 var(--font-mono);
+  letter-spacing: 0;
+  color: #5b4a86;
+  margin-left: 1cqw;
+}
+.vback-meaning {
+  margin-top: 0.8cqw !important;
+  font: 600 4.5cqw/1.3 var(--font-body);
+}
+.vback-quote {
+  margin-top: 2.6cqw !important;
+  font: 500 4.1cqw/1.3 var(--font-body);
+}
+.vback-quote b {
+  background: var(--card);
+  border-radius: 1cqw;
+  padding: 0 0.8cqw;
+}
+.vback-quote small {
+  display: block;
+  font-size: 3.2cqw;
+  color: #5b4a86;
+}
+.vback-saved {
+  position: absolute !important;
+  right: 0;
+  top: 5.2cqw;
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  font: 700 2.9cqw/1.2 var(--font-body);
+  color: #0d6b63;
+}
+
+/* La mascota ahora vive en el reto con IA; el cierre queda solo con el texto. */
+.closing-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ---------- sección 2: todo cae en el teléfono ---------- */
+.captura {
+  background: var(--bg);
+  border-top: 0;
+}
+.captura-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  grid-template-areas:
+    'stage head'
+    'stage ways';
+  column-gap: clamp(2rem, 5vw, 4.5rem);
+  row-gap: 30px;
+  align-items: center;
+}
+.captura-head {
+  grid-area: head;
+  align-self: end;
+}
+.captura-stage {
+  grid-area: stage;
+  justify-self: center;
+  width: min(100%, 600px);
+}
+.captura-art,
+.voz-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+  object-fit: contain;
+}
+.captura-count {
+  width: fit-content;
+  margin: -1% auto 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  font: 600 0.93rem/1.2 var(--font-body);
+  color: var(--text);
+}
+.captura-count svg {
+  color: var(--mint-text);
+}
+/* Con la historia activa el contador aparece cuando la carta entra al teléfono. */
+.captura.story:not(.is-fed) .captura-count {
+  visibility: hidden;
+}
+.captura-count.is-bump {
+  animation: count-bump 0.35s var(--ease-out);
+}
+@keyframes count-bump {
+  0% {
+    transform: scale(1.1);
+  }
+}
+.ways {
+  grid-area: ways;
+  align-self: start;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 26px;
+}
+.ways li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.way-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--mint-text);
+}
+.ways strong {
+  display: block;
+  font: 750 1.04rem/1.25 var(--font-display);
+  letter-spacing: -0.015em;
+}
+.ways p {
+  margin: 3px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* ---------- sección 3: dilo en voz alta ---------- */
+.voz {
+  background: var(--surface);
+}
+.voz-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+.voz-art {
+  justify-self: center;
+  max-width: 540px;
+}
+.voz-panel {
+  margin-top: 30px;
+  display: grid;
+  gap: 18px;
+}
+.voz-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.board-label {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 0.78rem/1.3 var(--font-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--mint-text);
+}
+.voz-card {
+  flex-shrink: 0;
+  width: clamp(128px, 13vw, 168px);
+}
+/* Mientras la carta viene en camino, su lugar es un hueco punteado. */
+.voz.story:not(.is-docked) .voz-card::before {
+  background: none;
+  border-style: dashed;
+  border-color: var(--border-strong);
+}
+.voz.story:not(.is-docked) .voz-card .fc-word {
+  visibility: hidden;
+}
+.voz-card.is-landing {
+  animation: card-land 0.5s var(--ease-out);
+}
+@keyframes card-land {
+  0% {
+    transform: scale(1.08) rotate(-2deg);
+  }
+}
+.voz-phrase {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  font: 700 clamp(1.5rem, 2.7vw, 2.3rem)/1.35 var(--font-display);
+  letter-spacing: -0.012em;
+}
+.voz-phrase span {
+  padding: 0 0.2em;
+  border-radius: 0.22em;
+  text-decoration: underline 2.5px var(--mint-text);
+  text-underline-offset: 0.24em;
+}
+.voz-phrase .is-retry {
+  color: var(--coral);
+  background: var(--coral-bg);
+  text-decoration-color: var(--coral);
+}
+/* Antes de que llegue la carta la frase espera apagada; después se enciende palabra por palabra. */
+.voz.story:not(.is-said) .voz-phrase span {
+  color: var(--muted);
+  background: none;
+  text-decoration-color: transparent;
+}
+.voz.is-speaking .voz-phrase span {
+  animation: voz-word 0.5s var(--ease-out) backwards;
+  animation-delay: calc(var(--i) * 0.26s + 0.2s);
+}
+@keyframes voz-word {
+  0% {
+    color: var(--muted);
+    background: transparent;
+    text-decoration-color: transparent;
+  }
+  45% {
+    color: var(--card-ink);
+    background: var(--card);
+    text-decoration-color: transparent;
+  }
+}
+.voz-result {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.voz-result .pron-tip {
+  margin: 0;
+  flex: 1 1 240px;
+}
+.voz.story:not(.is-said) .voz-result {
+  visibility: hidden;
+}
+.voz.is-said .voz-result {
+  animation: say-in 0.5s var(--ease-out) 1.6s backwards;
+}
+@keyframes say-in {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.voz-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.voz-actions .quiet-audio-btn {
+  margin: 0;
+  min-height: 44px;
+}
+@media (max-width: 860px) {
+  .portada-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: start;
+    padding-top: clamp(14px, 3.5svh, 34px);
+  }
+  .portada .headline {
+    font-size: min(13vw, 7.4svh);
+  }
+  :lang(en) .portada .headline {
+    font-size: min(12.2vw, 7svh);
+  }
+  .portada .lede {
+    margin-top: 1.1em;
+    font-size: clamp(0.98rem, 2.1svh, 1.1rem);
+  }
+  .portada-hint {
+    margin-top: 4px;
+  }
+  .portada-set {
+    width: min(100%, 47svh);
+    align-self: center;
+  }
+  .tv-line {
+    width: max-content;
+    max-width: calc(100vw - 28px);
+    left: 50%;
+    margin-inline: 0;
+    transform: translateX(-50%);
+    font-size: clamp(14px, 4.1vw, 18px);
+    white-space: nowrap;
+  }
+  .captura-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'head'
+      'stage'
+      'ways';
+  }
+  .captura-stage {
+    width: min(100%, 430px);
+  }
+  .voz-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .voz-art {
+    max-width: 360px;
+  }
+}
+@media (max-width: 480px) {
+  .ways {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pbeat,
+  .voz-card,
+  .voz-phrase span,
+  .voz-result,
+  .captura-count {
+    transition: none;
+    animation: none !important;
+  }
+  /* La regla global deja una transición mínima en todo; con medidas relativas a la carta se queda trabada. */
+  .fc *,
+  .fc::before,
+  .vback *,
+  .vback::before {
+    transition-property: none !important;
+  }
+}

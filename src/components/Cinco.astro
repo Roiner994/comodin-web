@@ -1,0 +1,160 @@
+---
+// Sección «¿Tienes cinco minutos?»: la pantalla Hoy se juega sola (repaso, lectura, racha) con un reloj de 0:00 a 5:00.
+// Sin JS o con movimiento reducido queda el estado final: al día, racha extendida.
+import Icon from './Icon.astro';
+import type copy from '../i18n/es.json';
+
+interface Props { t: typeof copy }
+const { t } = Astro.props;
+const r = t.story.rhythm;
+const p = r.phone;
+const tabIcons = ['home', 'plus', 'mic', 'deck', 'user'] as const;
+const last = r.steps.length - 1;
+---
+<section id="flujo" class="chapter cinco">
+  <div class="wrap">
+    <div class="cinco-grid">
+      <div class="cinco-copy">
+        <h2 class="display-lg">{r.title}<br/><span class="display-accent">{r.titleEnd}</span></h2>
+        <p class="chapter-lead">{r.lead}</p>
+        <div class="cinco-timeline">
+          <span class="cinco-rail" aria-hidden="true" data-cinco-rail><i></i></span>
+          <ol class="cinco-steps">
+          {r.steps.map((step, i) => (
+            <li class="cinco-step is-done" data-cinco-step>
+              <button type="button" data-cinco-go={i} aria-label={r.stepLabel.replace('{name}', step.name)}>
+                <span class="cinco-when tabular">{step.time}</span>
+                <span class="cinco-dot" aria-hidden="true"></span>
+                <span class="cinco-what">
+                  <strong>{step.name}</strong>
+                  <span>{step.text}</span>
+                </span>
+              </button>
+            </li>
+          ))}
+          </ol>
+        </div>
+      </div>
+
+      <div class="cinco-stage" data-cinco data-cards={JSON.stringify(p.cards)} data-steps={JSON.stringify(r.steps.map((step) => [step.time, step.name]))}
+        data-unit={p.dueUnit} data-clear={p.clear} aria-hidden="true">
+        <div class="cinco-device">
+          <div class="cinco-clock">
+            <svg class="cinco-watch" viewBox="0 0 96 106" width="80" height="88" fill="none">
+              <rect class="cinco-watch-top" x="42" y="1" width="12" height="9" rx="2.5"/>
+              <rect class="cinco-watch-top" x="72.5" y="14" width="9" height="7" rx="2" transform="rotate(42 77 17.5)"/>
+              <circle class="cinco-watch-body" cx="48" cy="58" r="43"/>
+              <circle class="cinco-watch-track" cx="48" cy="58" r="33"/>
+              <circle class="cinco-watch-arc" cx="48" cy="58" r="33" pathLength="100" transform="rotate(-90 48 58)" data-cinco-arc/>
+              {[0, 1, 2, 3, 4].map((n) => (
+                <line class="cinco-watch-tick" x1="48" y1="20" x2="48" y2="25" transform={`rotate(${n * 72} 48 58)`}/>
+              ))}
+              <g data-cinco-hand>
+                <line class="cinco-watch-hand" x1="48" y1="62" x2="48" y2="32"/>
+              </g>
+              <circle class="cinco-watch-pin" cx="48" cy="58" r="3.6"/>
+            </svg>
+            <div class="cinco-read">
+              <span class="cinco-time tabular" data-cinco-time>5:00</span>
+              <span class="cinco-of">{p.of}</span>
+            </div>
+          </div>
+          <video class="cinco-mascot" width="832" height="504" poster="/art/reto/mascot.webp" muted playsinline preload="none"
+            disablepictureinpicture data-webm="/art/reto/mascot.webm" data-mov="/art/reto/mascot.mov"></video>
+
+          <div class="cinco-phone">
+           <div class="cinco-screen">
+            <div class="cinco-status">
+              <span class="tabular">9:41</span>
+              <span class="cinco-island"></span>
+              <span class="cinco-status-icons">
+                <svg viewBox="0 0 18 12" width="17" height="11" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+                <svg viewBox="0 0 16 12" width="15" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.2 4.4a9.6 9.6 0 0 1 13.6 0M3.7 7a6 6 0 0 1 8.6 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+                <svg viewBox="0 0 26 12" width="24" height="11" fill="none"><rect x="0.6" y="0.6" width="21.8" height="10.8" rx="3.2" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2"/><rect x="2.2" y="2.2" width="15" height="7.6" rx="1.8" fill="currentColor"/><rect x="23.6" y="3.8" width="1.8" height="4.4" rx="0.9" fill="currentColor" fill-opacity="0.45"/></svg>
+              </span>
+            </div>
+            <div class="cinco-top">
+              <strong>{r.tabs[0][0]}</strong>
+              <span class="cinco-streak" data-cinco-pill><Icon name="flame" size={15}/><b class="tabular" data-cinco-streak>7</b></span>
+            </div>
+
+            <div class="cinco-stats">
+              <div class="cinco-stat">
+                <span>{p.due}</span>
+                <b class="tabular" data-cinco-due>0</b>
+                <small data-cinco-unit>{p.clear}</small>
+              </div>
+              <div class="cinco-stat">
+                <span>{p.learned}</span>
+                <b class="tabular" data-cinco-learned>250</b>
+                <small>{p.learnedUnit}</small>
+              </div>
+            </div>
+
+            <div class="cinco-review">
+              <div class="cinco-deck">
+                <div class="cinco-card" data-cinco-card>
+                  <div class="cinco-flip">
+                    <span class="cinco-face cinco-front" lang="en" data-cinco-front>{p.cards[0][0]}</span>
+                    <span class="cinco-face cinco-back" data-cinco-back>{p.cards[0][1]}</span>
+                  </div>
+                </div>
+                <div class="cinco-answers">
+                  <span>{p.again}</span>
+                  <span class="cinco-knew" data-cinco-knew>{p.knew}</span>
+                </div>
+              </div>
+              <p class="cinco-clear"><span class="cinco-check"><Icon name="check" size={18}/></span>{p.clear}</p>
+              <div class="cinco-party">
+                <span class="cinco-flame"><Icon name="flame" size={24}/></span>
+                <div>
+                  <strong>{p.streakTitle}</strong>
+                  <span><b class="tabular">7</b> {p.streakDays}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="cinco-resume" data-cinco-resume>
+              <img src="/art/books/the-night-train.jpg" alt="" width="40" height="54" loading="lazy" decoding="async" />
+              <div>
+                <span>{p.resume}</span>
+                <strong>{p.resumeItem}</strong>
+                <span class="cinco-progress"><i data-cinco-progress></i></span>
+              </div>
+              <span class="cinco-play"><Icon name="play" size={15}/></span>
+            </div>
+
+            <div class="cinco-tabs">
+              {r.tabs.map(([name], i) => (
+                <span class:list={['cinco-tab', i === 0 && 'is-on']}>
+                  <Icon name={tabIcons[i]} size={17}/>
+                  <span>{name}</span>
+                </span>
+              ))}
+            </div>
+            <span class="cinco-home"></span>
+           </div>
+          </div>
+        </div>
+        <p class="cinco-now"><span class="tabular" data-cinco-now-time>{r.steps[last].time}</span> <span data-cinco-now>{r.steps[last].name}</span></p>
+      </div>
+    </div>
+
+    <div class="trust-split">
+      <div class="trust-col">
+        <div class="trust-head">
+          <Icon name="users" size={20} class="accent-icon" />
+          <h3>{r.trustCommunityTitle}</h3>
+        </div>
+        <p>{r.trustCommunityBody}</p>
+      </div>
+      <div class="trust-col">
+        <div class="trust-head">
+          <Icon name="shield" size={20} class="accent-icon" />
+          <h3>{r.trustPrivacyTitle}</h3>
+        </div>
+        <p>{r.trustPrivacyBody}</p>
+      </div>
+    </div>
+  </div>
+</section>

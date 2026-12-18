@@ -3,11 +3,13 @@ interface Props {
   name: 'capture' | 'speak' | 'watch';
   alt: string;
   class?: string;
+  /** La historia de la portada decide cuándo se mueve (al llegar la carta), no la entrada en pantalla. */
+  manual?: boolean;
 }
-const { name, alt, class: className } = Astro.props;
+const { name, alt, class: className, manual } = Astro.props;
 const base = '/art/scene/' + name;
 ---
 <video class={className} aria-label={alt} width="720" height="540" poster={base+'.webp'}
-  data-character={name} muted playsinline preload="none" disablepictureinpicture>
+  data-character={name} data-manual={manual ? '' : undefined} muted playsinline preload="none" disablepictureinpicture>
   <source src={base+'.webm'} type="video/webm; codecs=vp9"/>
 </video>

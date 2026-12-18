@@ -17,7 +17,8 @@
     "theme": "Toggle dark or light theme",
     "langLabel": "Switch language",
     "compareA": "Concept A · High Impact",
-    "compareB": "Concept B · 5-Min Board"
+    "compareB": "Concept B · 5-Min Board",
+    "challenge": "AI Challenge"
   },
   "story": {
     "hero": {
@@ -51,8 +52,8 @@
       "illustAlt": "A reader saves phrases from a book, TV, and a laptop."
     },
     "practice": {
-      "title": "From subtitles to speaking.",
-      "subtitle": "Try “figure out” in five kinds of practice.",
+      "title": "Make it stick.",
+      "subtitle": "Use “figure out” again in short games, review, and challenges.",
       "pronTitle": "Speak it out loud",
       "pronBody": "Listen and repeat the phrase. The app shows you which words came through and how to improve.",
       "pronListen": "Play phrase",
@@ -76,7 +77,6 @@
     },
     "rhythm": {
       "title": "Got five minutes?",
-      "subtitle": "Start in Today to find words due for review or pick up where you left off.",
       "tabs": [
         [
           "Today",
@@ -102,7 +102,60 @@
       "trustCommunityTitle": "Safe learner community",
       "trustCommunityBody": "Import public decks and books or share yours — with built-in reporting and user blocking.",
       "trustPrivacyTitle": "Clear privacy from day one",
-      "trustPrivacyBody": "No ads, no selling data. Local .srt files never leave your device, audio and photos aren't stored, and account deletion is one tap in Profile."
+      "trustPrivacyBody": "No ads, no selling data. Local .srt files never leave your device, audio and photos aren't stored, and account deletion is one tap in Profile.",
+      "titleEnd": "That's enough.",
+      "lead": "Open Today. The app already knows which words are due and where you left your reading.",
+      "steps": [
+        {
+          "time": "0:00",
+          "name": "You open Today",
+          "text": "You see your streak and how many cards are due, across all your decks."
+        },
+        {
+          "time": "0:30",
+          "name": "You review only what's due",
+          "text": "The words you're about to forget. The ones you already know stay out today."
+        },
+        {
+          "time": "3:30",
+          "name": "You pick up where you left off",
+          "text": "Your chapter or your show is waiting on the same screen."
+        },
+        {
+          "time": "5:00",
+          "name": "You add a day to your streak",
+          "text": "And if you miss a day, a shield keeps it safe."
+        }
+      ],
+      "phone": {
+        "due": "Due today",
+        "dueUnit": "cards",
+        "clear": "All caught up",
+        "learned": "Learned",
+        "learnedUnit": "words",
+        "again": "Again",
+        "knew": "Got it",
+        "resume": "Keep reading",
+        "resumeItem": "The Night Train · ch. 3",
+        "streakTitle": "Streak extended!",
+        "streakDays": "days in a row",
+        "cards": [
+          [
+            "figure out",
+            "work out"
+          ],
+          [
+            "run into",
+            "meet by chance"
+          ],
+          [
+            "turn out",
+            "prove to be"
+          ]
+        ],
+        "of": "of 5:00"
+      },
+      "stepLabel": "Show this moment: {name}"
     },
     "faq": {
       "title": "Common questions",
@@ -131,6 +184,83 @@
       "cta": "Open Flashcardia",
       "mascotAlt": "Flashcardia mint card mascot watching a show on a sofa with popcorn",
       "altLink": "View alternate concept (5-Min Board)"
+    },
+    "capture": {
+      "title": "Everything you come across,",
+      "titleEnd": "saved to your phone.",
+      "lead": "A show, a book, a street sign, or a word that popped into your head. Whatever you save becomes a flashcard with its sentence, sound, and meaning.",
+      "ways": [
+        {
+          "name": "Shows & YouTube",
+          "text": "Hold your phone near the TV and tap “What did they say?”."
+        },
+        {
+          "name": "Books",
+          "text": "Tap the word that stopped you while reading."
+        },
+        {
+          "name": "Photo",
+          "text": "A menu, a sign, or a page. Photos are never stored."
+        },
+        {
+          "name": "AI word",
+          "text": "Type a word and get a full card instantly."
+        }
+      ],
+      "countOne": "1 new card in your deck",
+      "countMany": "{n} new cards in your deck"
+    },
+    "voice": {
+      "lead": "The card you saved comes back as a line to say. Record yourself in the app to see which words came through and which ones need another try."
+    },
+    "challenge": {
+      "title": "Now you use it.",
+      "titleEnd": "AI corrects you.",
+      "lead": "Write your own sentence with the word you saved. AI scores it from 1 to 10, tells you what to change, and shows a better way to say it.",
+      "facts": [
+        {
+          "name": "From your own cards",
+          "text": "Every challenge comes from your deck, not a generic list."
+        },
+        {
+          "name": "Easy or hard",
+          "text": "In hard mode you need more than 5.5 to move on."
+        }
+      ],
+      "prompt": "Make a sentence with:",
+      "send": "Submit",
+      "score": "Score",
+      "better": "A better way to say it",
+      "perfect": "How a native would say it",
+      "pick": "Another sentence",
+      "pickLabel": "Show example sentence {n}",
+      "examples": [
+        {
+          "input": "I need to figure out it.",
+          "better": "I need to figure it out.",
+          "score": 8,
+          "feedback": "With a pronoun, “figure out” splits: figure it out.",
+          "say": "Almost! Check the order."
+        },
+        {
+          "input": "I can't figure out why is he angry.",
+          "better": "I can't figure out why he is angry.",
+          "score": 7,
+          "feedback": "After “why”, keep normal word order: he is.",
+          "say": "Nicely used! Just one detail."
+        },
+        {
+          "input": "We finally figured out the password.",
+          "better": "We finally figured out the password.",
+          "score": 10,
+          "feedback": "It sounds natural, nothing to change.",
+          "say": "Perfect!"
+        }
+      ],
+      "say": {
+        "type": "Write a sentence with this word.",
+        "check": "Let me check it…"
+      }
     }
   },
   "heroSession": {
@@ -426,7 +556,7 @@
       "Your voice"
     ],
     "demo": "Follow a phrase from screen to speech",
-    "summary": "You hear “Can you figure out the code?” on TV. You save “figure out” on your phone with its meaning, “solve”. You practice it in “This code is hard to figure out” and repeat it aloud.",
+    "summary": "You hear “Can you figure out the code?” on TV. You save “figure out” on your phone with its meaning, “solve”, next to what you capture from books, photos, and videos. Then you say it out loud.",
     "example": "Example",
     "retry": "Practice the /d/ at the end of “code”. Listen and try saying it again.",
     "nextLine": "Next phrase",
@@ -440,6 +570,10 @@
     "wrong": "Listen again. The word starts with “o”.",
     "reveal": "Show answer",
     "answer": "The missing word is “out”.",
-    "retryDict": "Try again"
+    "retryDict": "Try again",
+    "ipa": "/ˈfɪɡjər aʊt/",
+    "replay": "Replay the scene",
+    "yourCard": "Your card",
+    "stamp": "00:12:41"
   }
 }

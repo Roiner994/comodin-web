@@ -1,0 +1,44 @@
+---
+// Sección 3: la carta sale del teléfono, aterriza aquí y la frase se enciende palabra por palabra.
+import Icon from './Icon.astro';
+import Character from './Character.astro';
+import type copy from '../i18n/es.json';
+
+interface Props { t: typeof copy }
+const { t } = Astro.props;
+const c = t.episode;
+const p = t.story.practice;
+const line = c.practiceLine;
+const words = [
+  { text: 'Can' }, { text: 'you' }, { text: 'figure out', cls: 'is-key' }, { text: 'the' }, { text: 'code?', cls: 'is-retry' }
+];
+---
+<section id="voz" class="chapter voz">
+  <div class="wrap voz-grid">
+    <div class="voz-copy">
+      <h2 class="display-lg">{c.win}<br/><span class="display-accent">{c.winEnd}</span></h2>
+      <p class="chapter-lead">{t.story.voice.lead}</p>
+
+      <div class="voz-panel">
+        <div class="voz-top">
+          <div class="voz-card fc" aria-hidden="true"><span class="fc-word" lang="en">figure out</span></div>
+          <p class="board-label"><Icon name="mic" size={17}/>{c.repeat}</p>
+        </div>
+        <p class="voz-phrase" lang="en">
+          {words.map((word, i) => <span class={word.cls} style={`--i:${i}`}>{word.text}</span>)}
+        </p>
+        <div class="voz-result">
+          <span class="score-pill tabular">{c.example}</span>
+          <p class="pron-tip">{p.pronTip}</p>
+        </div>
+        <div class="voz-actions">
+          <button type="button" class="quiet-audio-btn" data-speak={line}><Icon name="audio" size={16}/><span>{p.pronListen}</span></button>
+          <button type="button" class="quiet-audio-btn" data-speak={line} data-rate="0.72">{c.hearSlow}</button>
+        </div>
+      </div>
+    </div>
+
+    <Character name="speak" alt={p.pronAlt} class="voz-art" manual />
+  </div>
+
+</section>

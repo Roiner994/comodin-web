@@ -1,0 +1,66 @@
+---
+// Portada: la escena se reproduce una sola vez (la carta sale de la tele y el chico la atrapa).
+// Al bajar, la carta deja su mano, se enfoca, se voltea y cae en el teléfono de la sección siguiente.
+import Icon from './Icon.astro';
+import type copy from '../i18n/es.json';
+
+interface Props { t: typeof copy }
+const { t } = Astro.props;
+const c = t.episode;
+const art = '/art/portada/';
+const underline = 'M2 24Q82-1 232 3T408 17Q411 21 395 20C271 11 120 12 12 28Q2 30 2 24';
+---
+<section class="portada" data-beat="0" aria-label={c.demo} aria-describedby="portada-summary">
+  <p id="portada-summary" hidden>{c.summary}</p>
+  <div class="portada-screen">
+    <div class="wrap portada-grid">
+      <div class="portada-script">
+        <div class="pbeat" data-beat="0">
+          <h1 class="headline">{c.first}<br/><em>{c.second}<svg viewBox="0 0 410 30" preserveAspectRatio="none" aria-hidden="true"><path d={underline} fill="currentColor"/></svg></em></h1>
+          <p class="lede">{c.lead}</p>
+        </div>
+        <div class="pbeat" data-beat="1" aria-hidden="true">
+          <p class="headline">{c.keep}<br/><em>{c.phone}<svg viewBox="0 0 410 30" preserveAspectRatio="none" aria-hidden="true"><path d={underline} fill="currentColor"/></svg></em></p>
+          <p class="lede">{c.explanation}</p>
+        </div>
+        <div class="portada-hint">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+          {c.follow}
+        </div>
+      </div>
+
+      <div class="portada-set">
+        <div class="scene">
+          <span class="floor" aria-hidden="true"></span>
+          <img class="still still-hold" src={art + 'watch-hold.webp'} width="720" height="540" alt={t.story.hero.characterAlt} decoding="async"/>
+          <img class="still still-end" src={art + 'watch-end.webp'} width="720" height="540" alt="" aria-hidden="true" loading="lazy" decoding="async"/>
+          <video class="clip clip-in" width="720" height="540" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true"
+            data-webm={art + 'watch-in.webm'} data-mov={art + 'watch-in.mov'}></video>
+          <video class="clip clip-out" width="720" height="540" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true"
+            data-webm={art + 'watch-out.webm'} data-mov={art + 'watch-out.mov'}></video>
+        </div>
+        <div class="tv-line">
+          <button class="hear" data-speak={c.practiceLine} aria-label={t.story.hero.listen}><Icon name="audio"/></button>
+          <span lang="en">Can you <b>figure out</b> the code?</span>
+          <button class="replay" type="button" aria-label={c.replay} title={c.replay}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- La carta que viaja por toda la página. Es decorativa: el contenido ya está en el resumen y en cada sección. -->
+<div class="vcard" aria-hidden="true">
+  <div class="vcard-flip">
+    <div class="vface vfront fc"><span class="fc-word" lang="en">figure out</span></div>
+    <div class="vface vback">
+      <p class="vback-top"><Icon name="tv" size={15}/>{c.source} · {c.stamp}</p>
+      <p class="vback-word" lang="en">figure out <span>{c.ipa}</span></p>
+      <p class="vback-meaning">{c.meaning}</p>
+      <p class="vback-quote" lang="en">“Can you <b>figure out</b> the code?”<small>{c.translation}</small></p>
+      <p class="vback-saved"><Icon name="check" size={15}/>{c.saved}</p>
+    </div>
+  </div>
+</div>

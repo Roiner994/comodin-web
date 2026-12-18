@@ -1,0 +1,82 @@
+---
+// Sección 4: el reto con IA. La frase se escribe sola, la mascota (la IA) la puntúa y las palabras se reordenan.
+import Icon from './Icon.astro';
+import { retoWords } from '../scripts/retoWords';
+import type copy from '../i18n/es.json';
+
+interface Props { t: typeof copy; lang: 'es' | 'en' }
+const { t, lang } = Astro.props;
+const r = t.story.challenge;
+const first = r.examples[0];
+const fix = retoWords(first.input, first.better);
+const meaning = lang === 'es' ? 'descifrar · averiguar' : 'work out · solve';
+const factIcons = ['deck', 'trophy'] as const;
+---
+<section id="reto" class="chapter reto">
+  <div class="wrap reto-grid">
+    <div class="reto-copy">
+      <h2 class="display-lg">{r.title}<br/><span class="display-accent">{r.titleEnd}</span></h2>
+      <p class="chapter-lead">{r.lead}</p>
+      <ul class="ways reto-facts">
+        {r.facts.map((fact, i) => (
+          <li>
+            <span class="way-icon" aria-hidden="true"><Icon name={factIcons[i]} size={19}/></span>
+            <div>
+              <strong>{fact.name}</strong>
+              <p>{fact.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="reto-stage" data-reto data-examples={JSON.stringify(r.examples)} data-better={r.better} data-perfect={r.perfect}
+      data-say-type={r.say.type} data-say-check={r.say.check}>
+      <!-- La mascota hace de IA: asoma detrás del panel y va diciendo qué pasa en cada paso. -->
+      <div class="reto-helper">
+        <p class="reto-bubble" data-reto-say>{first.say}</p>
+        <video class="reto-mascot" width="832" height="504" poster="/art/reto/mascot.webp" muted playsinline preload="none"
+          disablepictureinpicture aria-hidden="true" data-webm="/art/reto/mascot.webm" data-mov="/art/reto/mascot.mov"></video>
+      </div>
+      <div class="reto-panel">
+      <div class="reto-head">
+        <p class="board-label"><Icon name="spark" size={17}/>{r.prompt}</p>
+        <span class="score-pill tabular">{t.episode.example}</span>
+      </div>
+      <div class="reto-word">
+        <div class="fc" aria-hidden="true"><span class="fc-word" lang="en">figure out</span></div>
+        <p>{meaning}</p>
+      </div>
+
+      <div class="reto-field">
+        <p class="reto-input" lang="en"><span data-reto-typed>{first.input}</span><i class="reto-caret" aria-hidden="true"></i></p>
+        <span class="reto-send" aria-hidden="true">{r.send}</span>
+      </div>
+
+      <div class="reto-result">
+        <div class="reto-score">
+          <span class="chal-label">{r.score}</span>
+          <strong class="tabular"><b data-reto-score>{first.score}</b><small>/ 10</small></strong>
+          <span class="reto-meter" aria-hidden="true">
+            {Array.from({ length: 10 }, (_, i) => <i class={i < first.score ? 'is-on' : undefined}></i>)}
+          </span>
+        </div>
+        <p class="reto-feedback" data-reto-feedback>{first.feedback}</p>
+        <div class="reto-better">
+          <span class="chal-label" data-reto-better-label>{r.better}</span>
+          <p lang="en" data-reto-better>{fix.words.map((word, i) => (
+            <span class:list={['rw', { 'is-moved': fix.moved.includes(i) }]}><span>{word}</span></span>
+          ))}<span class="rw rw-end">{fix.end}</span></p>
+        </div>
+      </div>
+
+      <div class="reto-picks" role="group" aria-label={r.pick}>
+        <span aria-hidden="true">{r.pick}</span>
+        {r.examples.map((_, i) => (
+          <button type="button" data-reto-pick={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={r.pickLabel.replace('{n}', String(i + 1))}>{i + 1}</button>
+        ))}
+      </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,4 +1,6 @@
-import { initEpisode } from './episode';
+import { initCharacters, initPortada } from './portada';
+import { initReto } from './reto';
+import { initCinco } from './cinco';
 import { BOOK_SAMPLES, DEMO_CARDS } from '../data/demoData';
 
 interface StoryConfig {
@@ -369,7 +371,10 @@ function initSubtleScrollMotion() {
 
 function boot() {
   const config = readConfig();
-  initEpisode();
+  initPortada();
+  initCharacters();
+  initReto();
+  initCinco();
   initThemeToggle();
   initMobileMenu();
   initSpeakButtons(config);
