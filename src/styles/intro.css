@@ -1,0 +1,77 @@
+/* Intro: la mascota asoma detrás del nombre, saluda y el logo vuela a su lugar en la cabecera.
+   Solo existe mientras <html> lleva .intro-on (lo pone un script en el <head>, una vez por visita). */
+.intro {
+  display: none;
+}
+
+html.intro-on .intro {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  /* Si el script no llega a correr, la intro se quita sola. */
+  animation: intro-failsafe 0.01s linear 6s forwards;
+}
+
+@keyframes intro-failsafe {
+  to {
+    visibility: hidden;
+  }
+}
+
+.intro-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+}
+
+.intro-stack {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;
+  transform-origin: 0 0;
+  opacity: 0;
+  will-change: transform;
+}
+
+.intro-peek {
+  overflow: hidden;
+  margin-bottom: 1px;
+}
+
+.intro-mascot {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 832 / 504;
+  transform: translateY(104%);
+  transition: transform 0.26s cubic-bezier(0.5, 0, 0.9, 0.4);
+}
+
+.intro.is-up .intro-mascot {
+  transform: none;
+  transition: transform 0.44s cubic-bezier(0.2, 1.35, 0.4, 1);
+}
+
+.intro-lockup {
+  pointer-events: none;
+}
+
+.intro-lockup img {
+  transform: scale(0);
+  transition: transform 0.36s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.intro.is-marked .intro-lockup img {
+  transform: none;
+}
+
+/* Mientras dura, el logo de la cabecera espera a que llegue el que viene volando. */
+html.intro-run .site-header .brand {
+  visibility: hidden;
+}

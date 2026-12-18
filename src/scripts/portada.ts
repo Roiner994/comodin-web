@@ -146,6 +146,8 @@ export function initPortada() {
 
   function playIntro() {
     if (mode !== 'video' || airborne) return;
+    // La escena espera a que la intro deje ver la página.
+    if (document.documentElement.hasAttribute('data-intro-hold')) return;
     root.classList.remove('is-held', 'is-heard');
     clipIn.currentTime = 0;
     clipIn.play().catch(toStill);
@@ -156,6 +158,7 @@ export function initPortada() {
   clipIn.addEventListener('ended', hold);
   clipOut.addEventListener('playing', () => airborne && root.classList.add('out-playing'));
   replay.addEventListener('click', playIntro);
+  document.addEventListener('fc:intro-reveal', () => seen && playIntro());
 
   function setAirborne(on: boolean) {
     if (on === airborne) return;

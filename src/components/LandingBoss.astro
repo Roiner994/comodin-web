@@ -6,6 +6,7 @@ import '../styles/boss.css';
 import '../styles/portada.css';
 import '../styles/reto.css';
 import '../styles/cinco.css';
+import '../styles/intro.css';
 import Portada from './Portada.astro';
 import Captura from './Captura.astro';
 import Voz from './Voz.astro';
@@ -65,9 +66,37 @@ const storyConfig = {
           document.documentElement.dataset.theme = 'light';
         }
       } catch {}
+      // La intro sale una vez por visita, y nunca con movimiento reducido ni al llegar a una sección concreta.
+      try {
+        var forced = location.search.indexOf('intro=1') > -1;
+        var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (forced || (!sessionStorage.getItem('fc-intro') && !location.hash && !calm)) {
+          document.documentElement.classList.add('intro-on');
+          document.documentElement.setAttribute('data-intro-hold', '');
+          sessionStorage.setItem('fc-intro', '1');
+        }
+      } catch {}
     </script>
   </head>
   <body id="top">
+    <div class="intro" aria-hidden="true">
+      <div class="intro-bg"></div>
+      <div class="intro-stack">
+        <div class="intro-peek">
+          <video
+            class="intro-mascot"
+            width="832"
+            height="504"
+            poster="/art/reto/mascot.webp"
+            muted
+            playsinline
+            preload="none"
+            disablepictureinpicture
+            data-webm="/art/reto/mascot.webm"
+            data-mov="/art/reto/mascot.mov"></video>
+        </div>
+      </div>
+    </div>
     <a class="skip-link" href="#main">{t.nav.skip}</a>
 
     <header class="site-header">
