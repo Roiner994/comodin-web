@@ -178,6 +178,16 @@
         ]
       ]
     },
+    "testers": {
+      "title": "Ayúdanos a probarla antes que nadie.",
+      "body": "Flashcardia está en prueba cerrada en Google Play. Necesitamos gente que la instale y la use durante 14 días para poder lanzarla. Déjanos tu Gmail y te damos acceso.",
+      "points": [
+        "Usa el mismo Gmail con el que entras a Play Store.",
+        "Instálala y mantenla instalada 14 días.",
+        "Entras al grupo de WhatsApp para recibir el enlace y contarnos qué mejorar."
+      ],
+      "formTitle": "Formulario para sumarte como verificador"
+    },
     "closing": {
       "title": "Ahora pon tu serie.",
       "subtitle": "La próxima vez que pienses «¿qué dijo?», ya sabes qué hacer.",

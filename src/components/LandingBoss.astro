@@ -248,6 +248,34 @@ const storyConfig = {
         </div>
       </section>
 
+      <!-- VERIFICADORES: prueba cerrada de Google Play -->
+      <section id="verificadores" class="chapter chapter-testers" data-story-rise>
+        <div class="wrap testers-layout">
+          <div class="testers-copy">
+            <h2 class="display-md">{s.testers.title}</h2>
+            <p class="chapter-lead">{s.testers.body}</p>
+            <ul class="check-list">
+              {s.testers.points.map((point) => (
+                <li>
+                  <span class="check-mark" aria-hidden="true"><Icon name="check" size={16} /></span>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="testers-form">
+            <iframe
+              src="https://tally.so/embed/ArJE7l?hideTitle=1&transparentBackground=1&dynamicHeight=0"
+              title={s.testers.formTitle}
+              loading="lazy"
+              width="100%"
+              height="700"
+              frameborder="0"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+
       <!-- CHAPTER 6: CLOSING INK BAND -->
       <section class="closing-band">
         <div class="wrap closing-grid">

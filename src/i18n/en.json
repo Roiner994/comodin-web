@@ -178,6 +178,16 @@
         ]
       ]
     },
+    "testers": {
+      "title": "Help us test it before anyone else.",
+      "body": "Flashcardia is in closed testing on Google Play. We need people to install it and use it for 14 days so we can launch. Leave your Gmail and we’ll give you access.",
+      "points": [
+        "Use the same Gmail you sign in with on Play Store.",
+        "Install it and keep it installed for 14 days.",
+        "You join a WhatsApp group to get the link and tell us what to improve."
+      ],
+      "formTitle": "Sign-up form to become a tester (in Spanish)"
+    },
     "closing": {
       "title": "Now press play.",
       "subtitle": "Next time you wonder what they just said, you’ll know what to do.",
