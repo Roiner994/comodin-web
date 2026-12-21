@@ -85,7 +85,10 @@ const storyConfig = {
         }
       } catch {}
     </script>
-  </head>
+    <!-- Vercel Web Analytics -->
+  <script is:inline>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script is:inline defer src="/_vercel/insights/script.js"></script>
+</head>
   <body id="top">
     <div class="intro" aria-hidden="true">
       <div class="intro-bg"></div>
