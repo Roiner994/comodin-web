@@ -23,8 +23,8 @@ interface Props {
 
 const { t, lang } = Astro.props;
 const s = t.story;
-const appUrl = 'https://flashcardia.roiner123.workers.dev/';
-const siteUrl = 'https://flashcardia-web.vercel.app';
+const appUrl = 'https://comodin.roiner123.workers.dev/';
+const siteUrl = 'https://comodin-app.vercel.app';
 const currentPath = lang === 'es' ? '/es/' : '/';
 const altSessionPath = lang === 'es' ? '/es/sesion/' : '/sesion/';
 
@@ -60,6 +60,10 @@ const storyConfig = {
     <meta property="og:description" content={t.meta.description} />
     <meta property="og:url" content={siteUrl + currentPath} />
     <meta property="og:image" content={siteUrl + '/art/watch-couch.png'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={t.meta.title} />
+    <meta name="twitter:description" content={t.meta.description} />
+    <meta name="twitter:image" content={siteUrl + '/art/watch-couch.png'} />
     <script is:inline>
       try {
         // Tema claro por defecto; el oscuro solo si la persona lo eligió.
@@ -102,8 +106,8 @@ const storyConfig = {
     <header class="site-header">
       <div class="wrap header-inner">
         <a class="brand" href="#top" aria-label={t.nav.home}>
-          <img src="/flashcardia.svg" alt="" width="34" height="34" />
-          <span>Flashcardia</span>
+          <img src="/comodin.svg" alt="" width="34" height="34" />
+          <span>Comodín</span>
         </a>
 
         <nav class="nav-links" aria-label={t.nav.menu}>
@@ -294,15 +298,15 @@ const storyConfig = {
     <footer class="site-footer">
       <div class="wrap footer-inner">
         <div class="footer-brand">
-          <img src="/flashcardia.svg" alt="" width="28" height="28" />
-          <span>Flashcardia</span>
+          <img src="/comodin.svg" alt="" width="28" height="28" />
+          <span>Comodín</span>
         </div>
 
         <nav class="footer-links" aria-label={lang === 'es' ? 'Enlaces legales y ayuda' : 'Legal and support links'}>
           <a href={`/privacy.html?lang=${lang}`}>{t.footer.privacy}</a>
           <a href={`/terms.html?lang=${lang}`}>{t.footer.terms}</a>
           <a href={`/delete-account.html?lang=${lang}`}>{t.footer.delete}</a>
-          <a href="mailto:team.flashcardia@gmail.com">{t.footer.support}</a>
+          <a href="mailto:app.comodin.ingles@gmail.com">{t.footer.support}</a>
           <a href={altSessionPath} class="footer-alt-link">{s.closing.altLink}</a>
         </nav>
 

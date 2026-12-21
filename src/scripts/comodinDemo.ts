@@ -28,7 +28,7 @@ function normalizeWords(str: string): string[] {
     .filter(Boolean);
 }
 
-export function initFlashcardiaDemo(copy: DemoCopy) {
+export function initComodinDemo(copy: DemoCopy) {
   const root = document.documentElement;
   const isEs = copy.lang === 'es';
   const cardsById = new Map<string, DemoCard>(DEMO_CARDS.map((c) => [c.id, c]));

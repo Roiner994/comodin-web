@@ -180,7 +180,7 @@ export const BOOK_SAMPLES: BookSample[] = [
   {
     id: 'the-lost-dog',
     title: 'The Lost Dog',
-    author: 'Flashcardia Stories',
+    author: 'Comodín Stories',
     level: 'A2',
     chapters: 4,
     cover: '/art/books/the-lost-dog.jpg',
@@ -195,7 +195,7 @@ export const BOOK_SAMPLES: BookSample[] = [
   {
     id: 'the-night-train',
     title: 'The Night Train',
-    author: 'Flashcardia Stories',
+    author: 'Comodín Stories',
     level: 'B1',
     chapters: 6,
     cover: '/art/books/the-night-train.jpg',
@@ -210,7 +210,7 @@ export const BOOK_SAMPLES: BookSample[] = [
   {
     id: 'the-lighthouse-diary',
     title: 'The Lighthouse Diary',
-    author: 'Flashcardia Stories',
+    author: 'Comodín Stories',
     level: 'B2',
     chapters: 8,
     cover: '/art/books/the-lighthouse-diary.jpg',

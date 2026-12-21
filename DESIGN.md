@@ -1,5 +1,5 @@
 ---
-name: Flashcardia web
+name: Comodín web
 description: Habla inglés con tus propias palabras — landing scroll-first bilingüe con identidad Variante B, escenas ilustradas abiertas y recorrido completo de captura y práctica sin pestañas ocultas.
 colors:
   bg: "#100e17"
@@ -100,13 +100,13 @@ components:
     padding: "16px 22px"
 ---
 
-# Design System: Flashcardia web
+# Design System: Comodín web
 
 ## Overview
 
 **Creative North Star: "Tu inglés real, en escena"**
 
-La landing de Flashcardia traduce la identidad Variante B de la app a un recorrido editorial **scroll-first**: al entrar y bajar suavemente, cualquier persona entiende al instante qué hace Flashcardia sin tener que navegar por pestañas ocultas ni muros de botones. Combina titulares condensados contundentes, escenas ilustradas abiertas sin encajonar, portadas reales de libros y los cinco modos de práctica desplegados abiertamente con micro-interacciones táctiles puntuales.
+La landing de Comodín traduce la identidad Variante B de la app a un recorrido editorial **scroll-first**: al entrar y bajar suavemente, cualquier persona entiende al instante qué hace Comodín sin tener que navegar por pestañas ocultas ni muros de botones. Combina titulares condensados contundentes, escenas ilustradas abiertas sin encajonar, portadas reales de libros y los cinco modos de práctica desplegados abiertamente con micro-interacciones táctiles puntuales.
 
 Rechaza de forma explícita los degradados decorativos, los resplandores neón, las franjas laterales de acento en tarjetas, los *eyebrows* encima de titulares y cualquier métrica o testimonio inventado. La ruta paralela `/sesion/` (`/es/sesion/`) conserva la variante alternativa del tablero de sesión accesible discretamente desde el pie de página.
 
@@ -122,7 +122,7 @@ Rechaza de forma explícita los degradados decorativos, los resplandores neón, 
 ### Primary
 - **Menta de Acción** (`#5eead4`, hover `#7df2e0`, tinta `#1a0b3b`): CTA principal, palabra destacada en oscuro, aciertos y selección de texto (`::selection`).
 - **Menta de Texto Claro** (`#0d6b63`, contraste 6,1:1 sobre `#ffffff`): subrayados, palabras destacadas e íconos de acento en tema claro.
-- **Tinta Flashcardia** (`#24104f`): fondo del logotipo, ficha de vocabulario destacada en portada, tarjeta SRS interactiva y banda de cierre final.
+- **Tinta Comodín** (`#24104f`): fondo del logotipo, ficha de vocabulario destacada en portada, tarjeta SRS interactiva y banda de cierre final.
 
 ### Secondary
 - **Violeta Hondo AA** (`#6d3fe0`, hover `#5b2fcb`, texto `#ffffff`, contraste 6,1:1): botón compacto de cabecera y palabra de acento en portada en tema claro.

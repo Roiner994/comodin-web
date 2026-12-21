@@ -1,12 +1,12 @@
 {
   "meta": {
-    "title": "Flashcardia — Habla inglés con tus propias palabras",
-    "description": "Convierte las frases de tus series, YouTube, libros y fotos en tu propio mazo. Practica con pronunciación, dictado, juegos, repaso espaciado y reto con IA.",
-    "sessionTitle": "Flashcardia — Cinco minutos al día con tu inglés real"
+    "title": "Comodín — Habla inglés con tus propias palabras",
+    "description": "Con Comodín, convierte las frases de tus series, YouTube, libros y fotos en tu propio mazo. Practica con pronunciación, dictado, juegos, repaso espaciado y reto con IA.",
+    "sessionTitle": "Comodín — Cinco minutos al día con tu inglés real"
   },
   "nav": {
     "skip": "Ir al contenido principal",
-    "home": "Flashcardia, inicio",
+    "home": "Comodín, inicio",
     "capture": "Capturar",
     "practice": "Practicar",
     "books": "Libros",
@@ -27,7 +27,7 @@
     },
     "watch": {
       "title": "¿Qué dijo?",
-      "body": "Acerca el teléfono a la tele. Si se te escapa una frase, toca «¿Qué dijo?» y Flashcardia te muestra las últimas líneas que escuchó.",
+      "body": "Acerca el teléfono a la tele. Si se te escapa una frase, toca «¿Qué dijo?» y Comodín te muestra las últimas líneas que escuchó.",
       "points": [
         "También puedes usar un archivo .srt o .vtt, o hacer una foto del subtítulo.",
         "En YouTube, guarda la frase con un enlace al segundo exacto.",
@@ -173,14 +173,14 @@
           "Sí, existen topes diarios claros para generación de tarjetas, fotos y evaluaciones. Puedes ver tu uso exacto en Perfil › «IA y uso»."
         ],
         [
-          "¿Dónde puedo usar Flashcardia hoy?",
+          "¿Dónde puedo usar Comodín hoy?",
           "La aplicación web completa funciona hoy en el navegador de tu teléfono y computadora. Las versiones de Google Play y App Store están en preparación."
         ]
       ]
     },
     "testers": {
       "title": "Ayúdanos a probarla antes que nadie.",
-      "body": "Flashcardia está en prueba cerrada en Google Play. Necesitamos gente que la instale y la use durante 14 días para poder lanzarla. Déjanos tu Gmail y te damos acceso.",
+      "body": "Comodín está en prueba cerrada en Google Play. Necesitamos gente que la instale y la use durante 14 días para poder lanzarla. Déjanos tu Gmail y te damos acceso.",
       "points": [
         "Usa el mismo Gmail con el que entras a Play Store.",
         "Instálala y mantenla instalada 14 días.",
@@ -191,8 +191,8 @@
     "closing": {
       "title": "Ahora pon tu serie.",
       "subtitle": "La próxima vez que pienses «¿qué dijo?», ya sabes qué hacer.",
-      "cta": "Abrir Flashcardia",
-      "mascotAlt": "Mascota tarjeta menta de Flashcardia viendo una serie en el sofá con palomitas",
+      "cta": "Abrir Comodín",
+      "mascotAlt": "Mascota tarjeta menta de Comodín viendo una serie en el sofá con palomitas",
       "altLink": "Ver versión alternativa (Tablero de Sesión)"
     },
     "capture": {
@@ -513,7 +513,7 @@
         "Sí, con topes diarios visibles en Perfil › «IA y uso»."
       ],
       [
-        "¿Dónde puedo usar Flashcardia hoy?",
+        "¿Dónde puedo usar Comodín hoy?",
         "En la app web (teléfono y computadora). Google Play y App Store están en preparación."
       ]
     ]
@@ -522,9 +522,9 @@
     "title": "TU PRÓXIMA TARJETA ESTÁ EN LO QUE VES HOY.",
     "titleCalm": "Tu próxima tarjeta está en lo que ves hoy.",
     "subtitle": "Abre la app web gratis, guarda tu primera frase y pruébala en voz alta.",
-    "cta": "Abrir Flashcardia",
+    "cta": "Abrir Comodín",
     "secondary": "Explorar Propuesta A",
-    "mascotAlt": "Mascota tarjeta menta de Flashcardia en el sofá"
+    "mascotAlt": "Mascota tarjeta menta de Comodín en el sofá"
   },
   "footer": {
     "privacy": "Privacidad",
@@ -537,7 +537,7 @@
   "episode": {
     "first": "De tu serie",
     "second": "a tu inglés.",
-    "lead": "Guarda frases de series, videos y libros. Flashcardia las convierte en tarjetas para practicar hasta que te salgan solas.",
+    "lead": "Guarda frases de series, videos y libros. Comodín las convierte en tarjetas para practicar hasta que te salgan solas.",
     "meaning": "descifrar · averiguar",
     "translation": "¿Puedes descifrar el código?",
     "pause": "Pausar animaciones",
