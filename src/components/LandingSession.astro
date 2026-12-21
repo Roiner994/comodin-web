@@ -13,8 +13,8 @@ interface Props {
 }
 
 const { t, lang } = Astro.props;
-const appUrl = 'https://flashcardia.roiner123.workers.dev/';
-const siteUrl = 'https://flashcardia-web.vercel.app';
+const appUrl = 'https://comodin.roiner123.workers.dev/';
+const siteUrl = 'https://comodin-app.vercel.app';
 const currentPath = lang === 'es' ? '/es/sesion/' : '/sesion/';
 const bossPath = lang === 'es' ? '/es/' : '/';
 const tabIcons = ['home', 'plus', 'mic', 'deck', 'user'] as const;
@@ -47,6 +47,15 @@ const demoCopyPayload = {
     <meta name="description" content={t.meta.description} />
     <meta name="theme-color" content="#f6f5f8" />
     <link rel="canonical" href={siteUrl + currentPath} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.meta.sessionTitle} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={siteUrl + currentPath} />
+    <meta property="og:image" content={siteUrl + '/art/watch-couch.png'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={t.meta.sessionTitle} />
+    <meta name="twitter:description" content={t.meta.description} />
+    <meta name="twitter:image" content={siteUrl + '/art/watch-couch.png'} />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
@@ -80,8 +89,8 @@ const demoCopyPayload = {
     <header class="site-header">
       <div class="wrap header-inner">
         <a class="brand" href="#top" aria-label={t.nav.home}>
-          <img src="/flashcardia.svg" alt="" width="36" height="36" />
-          <span>flashcardia</span>
+          <img src="/comodin.svg" alt="" width="36" height="36" />
+          <span>comodín</span>
         </a>
 
         <nav class="nav-links" aria-label={t.nav.menu}>
@@ -460,7 +469,7 @@ const demoCopyPayload = {
                   <div class="live-topbar">
                     <div>
                       <strong data-book-title>{BOOK_SAMPLES[0].title}</strong>
-                      <div class="deck-note" data-book-meta>{lang === 'es' ? 'Flashcardia Stories · Nivel A2 · 4 capítulos' : 'Flashcardia Stories · Level A2 · 4 chapters'}</div>
+                      <div class="deck-note" data-book-meta>{lang === 'es' ? 'Comodín Stories · Nivel A2 · 4 capítulos' : 'Comodín Stories · Level A2 · 4 chapters'}</div>
                     </div>
                     <div class="word-sheet-actions">
                       <button type="button" class="btn btn-ghost btn-sm" data-book-audio-normal data-speak=""><Icon name="audio" size={15} />{t.capture.listen}</button>
@@ -784,12 +793,12 @@ const demoCopyPayload = {
 
     <footer class="site-footer">
       <div class="wrap footer-inner">
-        <a class="brand" href="#top"><img src="/flashcardia.svg" alt="" width="32" height="32" /><span>flashcardia</span></a>
+        <a class="brand" href="#top"><img src="/comodin.svg" alt="" width="32" height="32" /><span>comodín</span></a>
         <div class="footer-links">
           <a href={`/privacy.html?lang=${lang}`}>{t.footer.privacy}</a>
           <a href={`/terms.html?lang=${lang}`}>{t.footer.terms}</a>
           <a href={`/delete-account.html?lang=${lang}`}>{t.footer.delete}</a>
-          <a href="mailto:team.flashcardia@gmail.com">{t.footer.support}</a>
+          <a href="mailto:app.comodin.ingles@gmail.com">{t.footer.support}</a>
           <a class="icon-btn" href="#top" aria-label={t.footer.top}><Icon name="arrow-up" size={17} /></a>
         </div>
       </div>
@@ -799,10 +808,10 @@ const demoCopyPayload = {
 
     <script id="fc-demo-copy" type="application/json" set:html={JSON.stringify(demoCopyPayload)}></script>
     <script>
-      import { initFlashcardiaDemo } from '../scripts/flashcardiaDemo';
+      import { initComodinDemo } from '../scripts/comodinDemo';
       const el = document.getElementById('fc-demo-copy');
       if (el?.textContent) {
-        initFlashcardiaDemo(JSON.parse(el.textContent));
+        initComodinDemo(JSON.parse(el.textContent));
       }
     </script>
   </body>

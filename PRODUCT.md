@@ -1,4 +1,4 @@
-# Flashcardia web
+# Comodín web
 
 <!-- impeccable:product-schema 1 -->
 
@@ -35,14 +35,14 @@ La aplicación (organizada en 5 pestañas: **Hoy · Capturar · Practicar · Maz
 
 ## Capabilities and Constraints
 
-- Acceso principal confirmado hoy: la aplicación web en Cloudflare (`https://flashcardia.roiner123.workers.dev/`).
+- Acceso principal confirmado hoy: la aplicación web en Cloudflare (`https://comodin.roiner123.workers.dev/`).
 - Google Play y App Store están en preparación (próximamente); la web incluye las páginas legales bilingües (`/privacy`, `/terms`, `/delete-account`).
 - Las funciones de IA tienen límites diarios consultables en Perfil › «IA y uso». La disponibilidad de subtítulos depende del video y del dispositivo. El audio no se guarda; los archivos `.srt`/`.vtt` permanecen en el dispositivo.
 - Las demostraciones en la landing funcionan localmente en el navegador sin requerir cuenta ni guardar datos en servidor.
 
 ## Brand Commitments
 
-- **Marca:** Flashcardia. Logo vigente: tarjeta menta (`#5EEAD4`) inclinada `-8°` con la «f» en tinta (`#24104F`) y tres trazos violetas (`#8B5CF6`) sobre fondo tinta `#24104F`.
+- **Marca:** Comodín. Logo vigente: tarjeta menta (`#5EEAD4`) inclinada `-8°` con una **C itálica gruesa** en tinta (`#24104F`) y tres trazos violetas (`#8B5CF6`) sobre fondo tinta `#24104F`.
 - **Paleta Variante B:** oscuro principal (`#100E17` fondo, `#1B1825` superficie, `#2A2633` elevada, `#24104F` tinta de marca, `#5EEAD4` menta, `#8B5CF6` violeta, `#F5C542` sol para racha en poca dosis, `#FB7185` error) y claro compuesto aparte (`#F6F5F8`, `#FFFFFF`, `#17141F`, `#6D3FE0`, `#0B7A6A`).
 - **Personalidad:** directa, audaz ("boss"), tuteo natural, sin cifras inventadas, sin testimonios falsos ni promesas exageradas.
 - **Reglas estrictas de diseño:** sin bordes ni franjas laterales/superiores de color de acento en tarjetas o paneles; sin degradados decorativos ni resplandores (glow); sobrio y nítido.

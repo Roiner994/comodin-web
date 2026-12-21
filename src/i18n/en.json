@@ -1,12 +1,12 @@
 {
   "meta": {
-    "title": "Flashcardia — Speak English with your own words",
-    "description": "Turn phrases from shows, YouTube, books, and photos into your own deck. Practice with pronunciation, dictation, games, spaced repetition, and AI challenges.",
-    "sessionTitle": "Flashcardia — Five minutes a day with your real English"
+    "title": "Comodín — Speak English with your own words",
+    "description": "With Comodín, turn phrases from shows, YouTube, books, and photos into your own deck. Practice with pronunciation, dictation, games, spaced repetition, and AI challenges.",
+    "sessionTitle": "Comodín — Five minutes a day with your real English"
   },
   "nav": {
     "skip": "Skip to main content",
-    "home": "Flashcardia, home",
+    "home": "Comodín, home",
     "capture": "Capture",
     "practice": "Practice",
     "books": "Books",
@@ -173,14 +173,14 @@
           "Yes, clear daily caps apply to AI card generation, photo OCR, and sentence grading. Check your exact usage anytime in Profile › “AI & usage”."
         ],
         [
-          "Where can I use Flashcardia today?",
+          "Where can I use Comodín today?",
           "The full web app runs today on mobile and desktop browsers. Google Play and App Store apps are in preparation."
         ]
       ]
     },
     "testers": {
       "title": "Help us test it before anyone else.",
-      "body": "Flashcardia is in closed testing on Google Play. We need people to install it and use it for 14 days so we can launch. Leave your Gmail and we’ll give you access.",
+      "body": "Comodín is in closed testing on Google Play. We need people to install it and use it for 14 days so we can launch. Leave your Gmail and we’ll give you access.",
       "points": [
         "Use the same Gmail you sign in with on Play Store.",
         "Install it and keep it installed for 14 days.",
@@ -191,8 +191,8 @@
     "closing": {
       "title": "Now press play.",
       "subtitle": "Next time you wonder what they just said, you’ll know what to do.",
-      "cta": "Open Flashcardia",
-      "mascotAlt": "Flashcardia mint card mascot watching a show on a sofa with popcorn",
+      "cta": "Open Comodín",
+      "mascotAlt": "Comodín mint card mascot watching a show on a sofa with popcorn",
       "altLink": "View alternate concept (5-Min Board)"
     },
     "capture": {
@@ -513,7 +513,7 @@
         "Yes, clear daily limits visible in Profile › “AI & usage”."
       ],
       [
-        "Where can I use Flashcardia today?",
+        "Where can I use Comodín today?",
         "The full web app runs today on phone and desktop. Google Play and App Store are coming soon."
       ]
     ]
@@ -522,9 +522,9 @@
     "title": "YOUR NEXT CARD IS IN WHAT YOU WATCH TODAY.",
     "titleCalm": "Your next card is in what you watch today.",
     "subtitle": "Open the free web app, capture your first phrase, and practice out loud.",
-    "cta": "Open Flashcardia",
+    "cta": "Open Comodín",
     "secondary": "View Concept A",
-    "mascotAlt": "Flashcardia mint card mascot on a sofa"
+    "mascotAlt": "Comodín mint card mascot on a sofa"
   },
   "footer": {
     "privacy": "Privacy",
@@ -537,7 +537,7 @@
   "episode": {
     "first": "From TV",
     "second": "to real talk.",
-    "lead": "Save phrases from shows, videos, and books. Flashcardia turns them into flashcards you can practice until they come naturally.",
+    "lead": "Save phrases from shows, videos, and books. Comodín turns them into flashcards you can practice until they come naturally.",
     "meaning": "work out · solve",
     "translation": "Can you find the code?",
     "pause": "Pause animations",
