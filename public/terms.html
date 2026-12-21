@@ -45,7 +45,7 @@ footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--border);displ
     document.querySelectorAll('section[lang]').forEach(function(s){s.hidden=s.lang!==l;});
     document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.l===l));});
     document.querySelectorAll('a[data-page]').forEach(function(a){a.href=a.dataset.page+'?lang='+l;});
-    document.title=(document.body.dataset['title'+l.toUpperCase()])+' - Comodín';
+    document.title=(document.body.dataset['title'+l.charAt(0).toUpperCase()+l.slice(1)])+' - Comodín';
   }
   document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l);});});
   set(lang);
